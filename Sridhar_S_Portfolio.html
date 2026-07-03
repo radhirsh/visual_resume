@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sridhar S — AI Engineer, Agentic Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0D14;
+    --bg-soft: #0F1420;
+    --surface: #141A28;
+    --surface-2: #1B2333;
+    --line: #262F42;
+    --text: #E9EDF4;
+    --text-dim: #8E98AE;
+    --text-faint: #5B6478;
+    --teal: #5EEAD4;
+    --teal-dim: #2E7B71;
+    --amber: #F4A261;
+    --amber-dim: #8A5A34;
+    --danger: #E97C7C;
+    --radius: 3px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--teal);color:#0A0D14;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* Background grid texture */
+  .grid-overlay{
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(rgba(94,234,212,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,234,212,0.035) 1px, transparent 1px);
+    background-size:44px 44px;
+    pointer-events:none;
+    z-index:1;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 5vw;
+    backdrop-filter:blur(10px);
+    background:rgba(10,13,20,0.72);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease;
+  }
+  nav.scrolled{border-bottom-color:var(--line);}
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:15px;letter-spacing:.06em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;
+    box-shadow:0 0 8px var(--teal);}
+  .navlinks{display:flex;gap:36px;font-size:13px;color:var(--text-dim);}
+  .navlinks a{position:relative;padding:4px 0;transition:color .2s;}
+  .navlinks a:hover{color:var(--text);}
+  .navlinks a::after{
+    content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+    background:var(--teal);transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    font-size:12px;border:1px solid var(--teal-dim);color:var(--teal);
+    padding:8px 16px;border-radius:2px;transition:all .2s ease;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .nav-cta:hover{background:var(--teal);color:#0A0D14;border-color:var(--teal);}
+  @media (max-width:860px){ .navlinks{display:none;} }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;min-height:100vh;display:flex;flex-direction:column;
+    justify-content:center;padding:120px 5vw 60px;z-index:2;
+  }
+  #agent-canvas{
+    position:absolute;inset:0;z-index:0;opacity:0;
+    transition:opacity 1.4s ease;
+  }
+  #agent-canvas.ready{opacity:1;}
+  .hero-inner{position:relative;z-index:3;max-width:760px;pointer-events:none;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px;
+    display:flex;align-items:center;gap:10px;opacity:0;
+    animation:fadeUp .8s ease forwards .2s;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--teal);}
+  h1.hero-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(40px,6.6vw,84px);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+    margin-bottom:26px;
+    opacity:0;animation:fadeUp .8s ease forwards .35s;
+  }
+  h1.hero-title .accent{color:var(--teal);font-style:normal;}
+  .hero-sub{
+    font-size:clamp(15px,1.6vw,18px);color:var(--text-dim);
+    max-width:560px;line-height:1.65;margin-bottom:36px;
+    opacity:0;animation:fadeUp .8s ease forwards .5s;
+  }
+  .hero-sub b{color:var(--text);font-weight:600;}
+  .hero-actions{
+    display:flex;gap:14px;align-items:center;pointer-events:all;
+    opacity:0;animation:fadeUp .8s ease forwards .65s;
+  }
+  .btn-primary{
+    background:var(--teal);color:#0A0D14;font-weight:600;font-size:13.5px;
+    padding:14px 26px;border-radius:2px;transition:transform .2s ease, box-shadow .2s ease;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(94,234,212,0.25);}
+  .btn-ghost{
+    border:1px solid var(--line);color:var(--text-dim);font-size:13.5px;
+    padding:14px 24px;border-radius:2px;transition:all .2s ease;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .btn-ghost:hover{border-color:var(--text-dim);color:var(--text);}
+
+  .hero-stats{
+    position:absolute;bottom:52px;right:5vw;z-index:3;
+    display:flex;gap:44px;
+    opacity:0;animation:fadeUp .8s ease forwards .85s;
+  }
+  .stat{text-align:right;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--text);}
+  .stat .label{font-size:11px;color:var(--text-faint);font-family:'JetBrains Mono',monospace;
+    text-transform:uppercase;letter-spacing:.06em;margin-top:4px;}
+  @media (max-width:760px){ .hero-stats{position:static;margin-top:50px;justify-content:flex-start;gap:32px;} }
+
+  .scroll-hint{
+    position:absolute;bottom:24px;left:5vw;z-index:3;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);
+    display:flex;align-items:center;gap:8px;
+    opacity:0;animation:fadeUp .8s ease forwards 1s;
+  }
+  .scroll-hint .line{width:1px;height:26px;background:linear-gradient(var(--teal),transparent);
+    animation:pulse-line 1.8s ease-in-out infinite;}
+  @keyframes pulse-line{0%,100%{opacity:.3}50%{opacity:1}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ===== SECTION SHARED ===== */
+  section{position:relative;z-index:2;padding:120px 5vw;max-width:1280px;margin:0 auto;}
+  .section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:56px;}
+  .section-num{font-family:'JetBrains Mono',monospace;color:var(--teal-dim);font-size:13px;}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-0.01em;}
+  .section-line{flex:1;height:1px;background:var(--line);}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ===== SUMMARY ===== */
+  .summary-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:start;}
+  .summary-text{font-size:17px;line-height:1.85;color:var(--text-dim);}
+  .summary-text b{color:var(--text);font-weight:600;}
+  .summary-side{display:flex;flex-direction:column;gap:20px;}
+  .info-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);
+    font-size:13.5px;}
+  .info-row .k{color:var(--text-faint);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em;font-size:11px;}
+  .info-row .v{color:var(--text);text-align:right;}
+  .info-row .v a:hover{color:var(--teal);}
+  @media (max-width:860px){ .summary-grid{grid-template-columns:1fr;} }
+
+  /* ===== EXPERIENCE ===== */
+  .timeline{position:relative;}
+  .timeline::before{
+    content:'';position:absolute;left:9px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(var(--teal-dim), var(--line) 90%);
+  }
+  .tl-item{position:relative;padding-left:44px;margin-bottom:64px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-dot{position:absolute;left:0;top:5px;width:19px;height:19px;border-radius:50%;
+    background:var(--bg-soft);border:1px solid var(--teal-dim);
+    display:flex;align-items:center;justify-content:center;}
+  .tl-dot::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal);}
+  .tl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:6px;}
+  .tl-role{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;}
+  .tl-company{color:var(--teal);font-size:14px;font-weight:500;}
+  .tl-date{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);}
+  .tl-list{margin-top:16px;list-style:none;display:flex;flex-direction:column;gap:11px;}
+  .tl-list li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.65;color:var(--text-dim);}
+  .tl-list li::before{content:'→';position:absolute;left:0;color:var(--teal-dim);font-size:13px;}
+  .tl-list li b{color:var(--text);font-weight:500;}
+  .tl-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);
+    border:1px solid var(--line);padding:4px 10px;border-radius:2px;}
+
+  /* ===== PROJECTS ===== */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  @media (max-width:900px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:4px;
+    padding:34px;position:relative;overflow:hidden;transition:border-color .3s ease, transform .3s ease;
+  }
+  .proj-card:hover{border-color:var(--teal-dim);transform:translateY(-4px);}
+  .proj-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, var(--teal), transparent);
+    opacity:0;transition:opacity .3s ease;
+  }
+  .proj-card:hover::before{opacity:1;}
+  .proj-tag-line{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);
+    text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px;}
+  .proj-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin-bottom:14px;line-height:1.25;}
+  .proj-stack{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-faint);margin-bottom:20px;line-height:1.7;}
+  .proj-desc{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .proj-desc li{position:relative;padding-left:16px;font-size:14px;line-height:1.6;color:var(--text-dim);}
+  .proj-desc li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--teal-dim);}
+  .proj-desc li b{color:var(--text);font-weight:500;}
+
+  /* ===== SKILLS ===== */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);}
+  @media (max-width:860px){ .skills-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-cell{background:var(--bg);padding:28px;}
+  .skill-cat{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);
+    text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;}
+  .skill-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:12.5px;color:var(--text-dim);border:1px solid var(--line);padding:6px 11px;
+    border-radius:2px;transition:all .2s ease;}
+  .chip:hover{border-color:var(--teal-dim);color:var(--text);background:var(--surface);}
+
+  /* ===== EDU / CERTS ===== */
+  .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+  @media (max-width:860px){ .split-grid{grid-template-columns:1fr;} }
+  .edu-item{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--line);}
+  .edu-item:last-child{border-bottom:none;}
+  .edu-degree{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;margin-bottom:4px;}
+  .edu-school{color:var(--text-dim);font-size:13.5px;}
+  .edu-meta{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-faint);margin-top:6px;}
+  .cert-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+  .cert-list li{display:flex;gap:12px;font-size:13.5px;color:var(--text-dim);line-height:1.55;}
+  .cert-list li::before{content:'◆';color:var(--amber);font-size:9px;margin-top:5px;}
+
+  .subhead{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:24px;}
+
+  /* ===== CONTACT / FOOTER ===== */
+  .contact-section{text-align:center;padding-top:100px;padding-bottom:60px;}
+  .contact-title{font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:-0.02em;margin-bottom:24px;}
+  .contact-title .accent{color:var(--teal);}
+  .contact-sub{color:var(--text-dim);font-size:16px;max-width:480px;margin:0 auto 40px;line-height:1.6;}
+  .contact-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+  footer{border-top:1px solid var(--line);padding:28px 5vw;display:flex;justify-content:space-between;
+    align-items:center;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-faint);
+    position:relative;z-index:2;}
+  @media (max-width:600px){ footer{flex-direction:column;gap:10px;text-align:center;} }
+</style>
+</head>
+<body>
+
+<div class="grid-overlay"></div>
+
+<nav id="nav">
+  <div class="logo"><span class="dot"></span>SRIDHAR&nbsp;S</div>
+  <div class="navlinks">
+    <a href="#about">Summary</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+  </div>
+  <a class="nav-cta" href="#contact">Get in touch</a>
+</nav>
+
+<section class="hero">
+  <canvas id="agent-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="eyebrow">AI Engineer · Hyderabad, India</div>
+    <h1 class="hero-title">Architecting <span class="accent">agentic</span><br>systems that ship.</h1>
+    <p class="hero-sub">I design and deploy <b>production-grade multi-agent AI platforms</b> — supervisor–child orchestration, event-driven pipelines, and human-in-the-loop governance — running live inside enterprise finance and defense environments.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#projects">View the work</a>
+      <a class="btn-ghost" href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">21</div><div class="label">Agents Orchestrated</div></div>
+    <div class="stat"><div class="num">92%+</div><div class="label">Extraction Accuracy</div></div>
+    <div class="stat"><div class="num">70%</div><div class="label">Manual Effort Cut</div></div>
+  </div>
+  <div class="scroll-hint"><div class="line"></div>SCROLL</div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Summary</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="summary-grid reveal">
+    <p class="summary-text">AI Engineer with <b>~3 years of end-to-end ownership</b> architecting and shipping production-grade Agentic AI systems, multi-agent orchestration platforms, and enterprise GenAI automation. Designed and deployed <b>LangGraph-based supervisor–child agent frameworks</b>, event-driven AI pipelines, and intelligent document processing systems used in live enterprise finance and defense environments. Proven track record translating complex business workflows into reliable, observable AI systems — from architecture decisions and agent design through production deployment and continuous optimization. Core expertise spans <b>LLM evaluation, RAG pipelines, Azure AI services, human-in-the-loop governance, AI observability</b>, and ERP-integrated workflow intelligence. Equally comfortable operating as a hands-on engineer and as the technical owner driving architecture from zero to production.</p>
+    <div class="summary-side">
+      <div class="info-row"><span class="k">Email</span><span class="v"><a href="mailto:sridharsukumar2001@gmail.com">sridharsukumar2001@gmail.com</a></span></div>
+      <div class="info-row"><span class="k">Phone</span><span class="v">+91 63797 24824</span></div>
+      <div class="info-row"><span class="k">Location</span><span class="v">Hyderabad, India</span></div>
+      <div class="info-row"><span class="k">LinkedIn</span><span class="v"><a href="https://linkedin.com/in/sridhar-s-076337178" target="_blank">/sridhar-s-076337178</a></span></div>
+      <div class="info-row"><span class="k">GitHub</span><span class="v"><a href="https://github.com/radhirsh" target="_blank">/radhirsh</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-head">
+        <span class="tl-role">AI Engineer</span>
+        <span class="tl-company">Bradsol</span>
+        <span class="tl-date">OCT 2025 — MAY 2026</span>
+      </div>
+      <ul class="tl-list">
+        <li>Owned end-to-end architecture and delivery of an enterprise <b>Agentic AI platform for Accounts Payable and procurement automation</b>, reducing manual processing effort by <b>70%</b> across invoice ingestion, extraction, reconciliation, and ERP posting.</li>
+        <li>Designed a <b>LangGraph supervisor–child multi-agent orchestration framework</b> with reward-based task routing, confidence scoring (≥90% auto-approve / &lt;90% human escalation), RBAC governance, and agent lifecycle management.</li>
+        <li>Engineered event-driven pipelines using <b>Celery, Redis, Azure OpenAI (GPT-4o), and Azure Document Intelligence</b>, achieving <b>92%+ extraction accuracy</b> across image, table, and free-text formats.</li>
+        <li>Built automated email ingestion (5-minute Outlook polling), 2-way/3-way PO–GRN–Invoice reconciliation with anomaly detection, and a conversational <b>AP Copilot</b> for real-time KPI monitoring.</li>
+        <li>Architected an AI observability layer using <b>Langfuse and RAGAS</b>, with feedback loops driving continuous agent accuracy improvement in production.</li>
+      </ul>
+      <div class="tl-tags"><span class="tag">LangGraph</span><span class="tag">Azure OpenAI</span><span class="tag">Celery / Redis</span><span class="tag">RAGAS</span><span class="tag">RBAC</span></div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-head">
+        <span class="tl-role">Software Developer — GenAI Engineering</span>
+        <span class="tl-company">Acuvate Software Pvt. Ltd.</span>
+        <span class="tl-date">AUG 2024 — OCT 2025</span>
+      </div>
+      <ul class="tl-list">
+        <li>Led architecture of <b>Garuda Yudhishthira</b> — a sovereign Agentic AI tactical intelligence platform for the Indian Army — a <b>21-agent LangGraph orchestration system</b> for real-time battlefield analysis and decision support.</li>
+        <li>Designed a multimodal intelligence assistant integrating video stream analysis, classified document understanding, and UAV reconnaissance processing using <b>GPT-4, Ollama (on-prem), Pinecone, and Chroma</b> for secure air-gapped RAG.</li>
+        <li>Architected autonomous agent collaboration and dynamic task decomposition across 21 specialized agents with deterministic fallback services for mission-critical reliability.</li>
+        <li>Delivered enterprise chatbot systems for airline, healthcare, and retail verticals with domain-specific RAG pipelines and multi-turn conversational memory.</li>
+      </ul>
+      <div class="tl-tags"><span class="tag">21-Agent Orchestration</span><span class="tag">Ollama</span><span class="tag">Pinecone / Chroma</span><span class="tag">Air-gapped RAG</span></div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-head">
+        <span class="tl-role">Data Analyst Intern</span>
+        <span class="tl-company">Itvedant Pvt. Ltd.</span>
+        <span class="tl-date">SEP 2023 — AUG 2024</span>
+      </div>
+      <ul class="tl-list">
+        <li>Designed and deployed an intelligent Intern Management System for <b>50+ concurrent interns</b> using Python, Django, and MySQL — improving operational efficiency by <b>30%</b>.</li>
+        <li>Built supervised ML models for predictive analysis on industrial datasets, including oil-and-gas project outcome forecasting.</li>
+      </ul>
+      <div class="tl-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">MySQL</span><span class="tag">ML Forecasting</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Key Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-tag-line">Enterprise Finance Automation</div>
+      <div class="proj-title">Accounts Payable Agentic AI Platform</div>
+      <div class="proj-stack">LangGraph · Azure OpenAI (GPT-4o) · Azure Document Intelligence · Celery · Redis · FastAPI · Langfuse · RAGAS · RBAC</div>
+      <ul class="proj-desc">
+        <li>Full-stack architecture across <b>8+ integrated modules</b>: Command Center dashboard, extraction pipeline, 2-way/3-way reconciliation engine, procurement intelligence, email automation, ERP integration, benchmarking, and AP Copilot.</li>
+        <li>OCR → GPT-4o structured extraction chain hitting <b>92%+ accuracy</b>, feeding confidence-scored human-in-the-loop approval gates.</li>
+        <li>Multi-tenant RBAC with company/user/credit management and audit-ready traceability across enterprise client deployments.</li>
+      </ul>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-tag-line">Multi-Agent Document Processing</div>
+      <div class="proj-title">Airline Invoice Agentic AI Automation</div>
+      <div class="proj-stack">LangGraph · Azure OpenAI · Azure Document Intelligence · Azure Blob Storage · Multi-Agent Orchestration</div>
+      <ul class="proj-desc">
+        <li>End-to-end automation from email ingestion through structured extraction, validation, and ERP-ready output — eliminating manual processing across service categories.</li>
+        <li>A <b>Supervisor Agent</b> orchestrating <b>7 specialized Child Agents</b> (Bus, Car, Hotel, Insurance, Visa, Misc.) with category-aware field mapping and exception handling.</li>
+        <li>Scalable document lifecycle management with downstream field normalization for ERP posting readiness.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-cell">
+      <div class="skill-cat">Agentic AI & Orchestration</div>
+      <div class="skill-chips">
+        <span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">AutoGen</span><span class="chip">CrewAI</span><span class="chip">MCP</span><span class="chip">Multi-Agent Systems</span><span class="chip">Agent Governance</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">LLM & GenAI</div>
+      <div class="skill-chips">
+        <span class="chip">GPT-4o</span><span class="chip">Azure OpenAI</span><span class="chip">Ollama</span><span class="chip">NVIDIA AI</span><span class="chip">Prompt Engineering</span><span class="chip">LoRA / PEFT</span><span class="chip">NLP</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">RAG & Vector Stores</div>
+      <div class="skill-chips">
+        <span class="chip">FAISS</span><span class="chip">Pinecone</span><span class="chip">Chroma</span><span class="chip">Milvus</span><span class="chip">Mem0</span><span class="chip">Hybrid Retrieval</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">Evaluation & Observability</div>
+      <div class="skill-chips">
+        <span class="chip">Langfuse</span><span class="chip">RAGAS</span><span class="chip">Confidence Scoring</span><span class="chip">Feedback Loops</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">Document Intelligence</div>
+      <div class="skill-chips">
+        <span class="chip">Azure Doc Intelligence</span><span class="chip">OCR</span><span class="chip">Invoice Extraction</span><span class="chip">PO–GRN Reconciliation</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">Enterprise & Cloud</div>
+      <div class="skill-chips">
+        <span class="chip">Event-Driven Arch.</span><span class="chip">Celery / Redis</span><span class="chip">Azure Functions</span><span class="chip">GCP</span><span class="chip">FastAPI</span><span class="chip">Django</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education & Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="split-grid">
+    <div class="reveal">
+      <div class="subhead">Education</div>
+      <div class="edu-item">
+        <div class="edu-degree">Master's in Data & Software Engineering</div>
+        <div class="edu-school">IT Vedant Education Pvt. Ltd.</div>
+        <div class="edu-meta">Sep 2023 — Sep 2024 · 83%</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Bachelor of Engineering (B.E.)</div>
+        <div class="edu-school">Mahendra Institute of Technology</div>
+        <div class="edu-meta">Aug 2022 · CGPA 8.32 / 10</div>
+      </div>
+      <div class="subhead" style="margin-top:36px;">Achievements</div>
+      <ul class="cert-list">
+        <li>Winner — IT Vedant Coding Competition (Car Price Predictor Pro+)</li>
+        <li>A+ Rank — TechGig Open Coding Challenge</li>
+        <li>NCC A+ Rank Holder</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="subhead">Certifications</div>
+      <ul class="cert-list">
+        <li>LangChain & Vector Databases in Production — Intel Disruptor Initiative</li>
+        <li>Multi-Agent AI Systems — CrewAI Certification</li>
+        <li>ChatGPT for Business — OpenAI</li>
+        <li>Build Chat Applications with OpenAI and LangChain — 365 Data Science</li>
+        <li>Building RAG for Production with LangChain & LlamaIndex — Intel Disruptor Activeloop</li>
+        <li>Claude Network Partner Certification — Anthropic</li>
+        <li>Data Software Engineering — IBM Skills Developer</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <h2 class="contact-title">Building the next<br><span class="accent">agentic</span> system?</h2>
+  <p class="contact-sub">Open to roles and collaborations in agentic AI, multi-agent orchestration, and enterprise GenAI automation.</p>
+  <div class="contact-links">
+    <a class="btn-primary" href="mailto:sridharsukumar2001@gmail.com">sridharsukumar2001@gmail.com</a>
+    <a class="btn-ghost" href="https://linkedin.com/in/sridhar-s-076337178" target="_blank">LinkedIn ↗</a>
+    <a class="btn-ghost" href="https://github.com/radhirsh" target="_blank">GitHub ↗</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Sridhar S — AI Engineer</span>
+  <span>Hyderabad, India · +91 63797 24824</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  /* ================= NAV SCROLL STATE ================= */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ================= SCROLL REVEAL ================= */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  /* ================= 3D AGENT ORCHESTRATION GRAPH ================= */
+  (function(){
+    const canvas = document.getElementById('agent-canvas');
+    const heroEl = document.querySelector('.hero');
+    let width = heroEl.clientWidth, height = heroEl.clientHeight;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, width/height, 0.1, 1000);
+    camera.position.set(0, 0, 22);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(width, height);
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    // ---- Build a supervisor -> child agent graph ----
+    const teal = new THREE.Color(0x5EEAD4);
+    const amber = new THREE.Color(0xF4A261);
+    const dim = new THREE.Color(0x3A465E);
+
+    const nodes = []; // {mesh, basePos, phase, isSupervisor}
+    const supervisorPos = new THREE.Vector3(0, 0, 0);
+
+    function makeNode(radius, color, pos, isSupervisor){
+      const geo = new THREE.IcosahedronGeometry(radius, 1);
+      const mat = new THREE.MeshBasicMaterial({ color, wireframe: true, transparent:true, opacity: 0.9 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(pos);
+      rootGroup.add(mesh);
+
+      // glow sprite
+      const spriteMat = new THREE.SpriteMaterial({
+        map: glowTexture(color), transparent:true, depthWrite:false, blending: THREE.AdditiveBlending
+      });
+      const sprite = new THREE.Sprite(spriteMat);
+      sprite.scale.set(radius*7, radius*7, 1);
+      mesh.add(sprite);
+
+      nodes.push({ mesh, basePos: pos.clone(), phase: Math.random()*Math.PI*2, isSupervisor });
+      return mesh;
+    }
+
+    function glowTexture(color){
+      const size = 128;
+      const c = document.createElement('canvas'); c.width = c.height = size;
+      const ctx = c.getContext('2d');
+      const grd = ctx.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+      const hex = '#' + color.getHexString();
+      grd.addColorStop(0, hex + 'CC');
+      grd.addColorStop(0.4, hex + '55');
+      grd.addColorStop(1, hex + '00');
+      ctx.fillStyle = grd;
+      ctx.fillRect(0,0,size,size);
+      const tex = new THREE.CanvasTexture(c);
+      return tex;
+    }
+
+    // Supervisor node
+    const supervisor = makeNode(1.15, teal, supervisorPos, true);
+
+    // Child agent nodes arranged in a sphere-ish ring
+    const CHILD_COUNT = 12;
+    const childData = [];
+    for (let i=0;i<CHILD_COUNT;i++){
+      const phi = Math.acos(1 - 2*(i+0.5)/CHILD_COUNT);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const r = 8.5;
+      const pos = new THREE.Vector3(
+        r * Math.sin(phi) * Math.cos(theta),
+        r * Math.sin(phi) * Math.sin(theta) * 0.72,
+        r * Math.cos(phi) * 0.72
+      );
+      const color = i % 3 === 0 ? amber : teal;
+      const mesh = makeNode(0.42, color, pos, false);
+      childData.push({ mesh, pos });
+    }
+
+    // ---- Connection lines supervisor -> children ----
+    const lineGroup = new THREE.Group();
+    rootGroup.add(lineGroup);
+    const connections = [];
+    childData.forEach(child => {
+      const geo = new THREE.BufferGeometry().setFromPoints([supervisorPos, child.pos]);
+      const mat = new THREE.LineBasicMaterial({ color: dim, transparent:true, opacity:0.35 });
+      const line = new THREE.Line(geo, mat);
+      lineGroup.add(line);
+      connections.push({ line, target: child.pos, mat });
+    });
+
+    // Some child-to-child mesh connections for network density
+    for (let i=0;i<childData.length;i++){
+      const a = childData[i].pos;
+      const b = childData[(i+3)%childData.length].pos;
+      const geo = new THREE.BufferGeometry().setFromPoints([a,b]);
+      const mat = new THREE.LineBasicMaterial({ color: dim, transparent:true, opacity:0.12 });
+      const line = new THREE.Line(geo, mat);
+      lineGroup.add(line);
+    }
+
+    // ---- Traveling task particles along supervisor->child edges ----
+    const particleCount = childData.length;
+    const particleGeo = new THREE.BufferGeometry();
+    const particlePos = new Float32Array(particleCount*3);
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+    const particleMat = new THREE.PointsMaterial({ color: 0xF4A261, size: 0.22, transparent:true, opacity:0.95, blending: THREE.AdditiveBlending, depthWrite:false });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    rootGroup.add(particles);
+
+    const particleState = childData.map((c, i) => ({
+      target: c.pos,
+      t: Math.random(),
+      speed: 0.15 + Math.random()*0.15,
+      dir: Math.random() > 0.5 ? 1 : -1
+    }));
+
+    // ---- ambient starfield ----
+    const starGeo = new THREE.BufferGeometry();
+    const starCount = 300;
+    const starPos = new Float32Array(starCount*3);
+    for (let i=0;i<starCount;i++){
+      starPos[i*3] = (Math.random()-0.5)*70;
+      starPos[i*3+1] = (Math.random()-0.5)*70;
+      starPos[i*3+2] = (Math.random()-0.5)*40 - 10;
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({ color: 0x2A3550, size: 0.1, transparent:true, opacity:0.5 });
+    const stars = new THREE.Points(starGeo, starMat);
+    scene.add(stars);
+
+    // ---- interaction: mouse parallax rotation ----
+    let mouseX = 0, mouseY = 0, targetRotX = 0, targetRotY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) - 0.5;
+      mouseY = (e.clientY / window.innerHeight) - 0.5;
+    });
+
+    let autoRotate = 0;
+    const clock = new THREE.Clock();
+
+    function animate(){
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      autoRotate += 0.0022;
+
+      targetRotY += (mouseX*0.5 + autoRotate - targetRotY) * 0.03;
+      targetRotX += (mouseY*0.3 - targetRotX) * 0.03;
+      rootGroup.rotation.y = targetRotY;
+      rootGroup.rotation.x = targetRotX;
+
+      // node pulsing
+      nodes.forEach(n => {
+        const s = 1 + Math.sin(t*1.5 + n.phase) * (n.isSupervisor ? 0.06 : 0.12);
+        n.mesh.scale.setScalar(s);
+        n.mesh.rotation.y += n.isSupervisor ? 0.003 : 0.006;
+        n.mesh.rotation.x += 0.002;
+      });
+
+      // connection opacity shimmer
+      connections.forEach((c, i) => {
+        c.mat.opacity = 0.2 + (Math.sin(t*1.2 + i) * 0.5 + 0.5) * 0.3;
+      });
+
+      // particle travel
+      const posAttr = particleGeo.attributes.position;
+      particleState.forEach((p, i) => {
+        p.t += p.speed * 0.01 * p.dir;
+        if (p.t > 1) { p.t = 1; p.dir = -1; }
+        if (p.t < 0) { p.t = 0; p.dir = 1; }
+        const x = supervisorPos.x + (p.target.x - supervisorPos.x) * p.t;
+        const y = supervisorPos.y + (p.target.y - supervisorPos.y) * p.t;
+        const z = supervisorPos.z + (p.target.z - supervisorPos.z) * p.t;
+        posAttr.setXYZ(i, x, y, z);
+      });
+      posAttr.needsUpdate = true;
+
+      stars.rotation.y += 0.0002;
+
+      renderer.render(scene, camera);
+    }
+
+    function onResize(){
+      width = heroEl.clientWidth; height = heroEl.clientHeight;
+      camera.aspect = width/height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    }
+    window.addEventListener('resize', onResize);
+
+    animate();
+    requestAnimationFrame(() => canvas.classList.add('ready'));
+  })();
+</script>
+
+</body>
+</html>
