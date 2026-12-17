@@ -509,19 +509,19 @@
     <div class="proj-card">
       <div class="cell-head"><span class="id">CELL A1 · PRODUCTSQUADS</span><span class="st"><span class="led"></span>IN PRODUCTION</span></div>
       <div class="win" data-w="qs" role="img" aria-label="Animated mock-up of a QA Scope Intelligence UAT run">
-        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><img src="icons/playwright.svg" alt=""><span class="ttl">QA Scope Intelligence · Release UAT run</span><span class="pill">RUNNING</span></div>
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><img src="icons/playwright.svg" alt=""><span class="ttl">QA Scope Intelligence · multi-agent run</span><span class="pill">RUNNING</span></div>
         <div class="win-body w-qs">
           <div class="qs-left">
             <div class="jcard fadein"><div class="k"><img class="ico" src="icons/jira.svg" alt="Jira">RELEASE · UPGRADE</div><div class="t">Product upgrade ready for client UAT</div></div>
             <div class="qs-chain">
-              <div class="step"><img class="ico" src="icons/confluence.svg" alt="Confluence">Release agent<span class="st">IDLE</span></div>
-              <div class="step"><img class="ico" src="icons/langgraph.svg" alt="LangGraph">Test generator<span class="st">IDLE</span></div>
-              <div class="step"><img class="ico" src="icons/playwright.svg" alt="Playwright">UAT runner<span class="st">IDLE</span></div>
-              <div class="step"><img class="ico" src="icons/microsoftsqlserver.svg" alt="SQL Server">SQL verifier<span class="st">IDLE</span></div>
+              <div class="step"><img class="ico" src="icons/confluence.svg" alt="Confluence">Release-intel agent<span class="st">IDLE</span></div>
+              <div class="step"><img class="ico" src="icons/langgraph.svg" alt="LangGraph">Generator agent<span class="st">IDLE</span></div>
+              <div class="step"><img class="ico" src="icons/playwright.svg" alt="Playwright">Executor agent<span class="st">IDLE</span></div>
+              <div class="step"><img class="ico" src="icons/microsoftsqlserver.svg" alt="SQL Server">Verifier agent<span class="st">IDLE</span></div>
             </div>
           </div>
           <div class="qs-right">
-            <div class="lbl">Generated UAT tests</div>
+            <div class="lbl">Agent task queue · Langfuse traced</div>
             <div class="tests">
               <div class="trow fadein"><span class="id">UAT-01</span><span class="nm">Label layout after upgrade</span><span class="badge b-q">QUEUED</span></div>
               <div class="trow fadein"><span class="id">UAT-02</span><span class="nm">Custom SQL procedure preserved</span><span class="badge b-q">QUEUED</span></div>
@@ -530,18 +530,19 @@
               <div class="trow fadein"><span class="id">UAT-05</span><span class="nm">Desktop flow via WinRM + OCR</span><span class="badge b-q">QUEUED</span></div>
             </div>
           </div>
-          <div class="qs-foot"><span class="shots"><i></i><i></i><i></i><i></i><i></i></span><div class="bar"><i></i></div><span><b class="num">0</b> / 1,818 tests</span></div>
-          <div class="toast amber"><img class="ico" src="icons/python.svg" alt="Python">Developer agent: root cause → repair → rerun</div>
+          <div class="qs-foot"><span class="shots"><i></i><i></i><i></i><i></i><i></i></span><div class="bar"><i></i></div><span><b class="num">0</b> / 1,818 agent runs</span></div>
+          <div class="toast amber"><img class="ico" src="icons/python.svg" alt="Python">Developer agent: RCA → repair → rerun → re-verify</div>
         </div>
       </div>
       <div class="proj-body">
-        <div class="proj-tag-line">Autonomous UAT Validation</div>
+        <div class="proj-tag-line">Multi-Agent Orchestration · Agentic AI Platform</div>
         <div class="proj-title">QA Scope Intelligence</div>
         <div class="proj-stack">Python · Django · LangGraph · Playwright · SQL Server · Azure DevOps · Docker · Jira · Zephyr · Langfuse</div>
         <ul class="proj-desc">
-          <li>Multi-agent platform that analyses release changes against client customizations, generates targeted UAT tests, runs them live across browser and Windows desktop, and verifies results with independent QA agents — <b>22 client UAT runs, 1,818 test cases</b>.</li>
-          <li>Integrates Jira, Confluence, Zephyr, SQL Server, and desktop automation into one evidence-driven workflow, with screenshot and SQL evidence for every test.</li>
-          <li>Developer-agent loop for root-cause investigation, safe test repair, reruns, and re-verification, controlled by <b>human approval gates and RBAC</b>.</li>
+          <li><b>What I built:</b> a LangGraph multi-agent system — release-intelligence, generator, executor, independent verifier, and developer agents — coordinated through shared graph state, tool calling, and <b>human-in-the-loop approval gates</b>.</li>
+          <li><b>Grounding:</b> agents act through tool integrations (Jira, Confluence, Zephyr, SQL Server, Playwright, Windows desktop), so every agent decision is backed by captured evidence instead of unverified LLM output.</li>
+          <li><b>Self-healing loop:</b> a developer agent performs root-cause analysis, proposes a safe repair, reruns, and hands the result to a separate verifier agent — the agent that fixes never grades itself.</li>
+          <li><b>How I evaluated it:</b> Langfuse traces on every agent run, negative-scenario testing, result-integrity checks, and RBAC-governed publishing — in production across <b>22 client runs and 1,818 agent-executed cases</b>.</li>
         </ul>
       </div>
     </div>
@@ -549,12 +550,12 @@
     <div class="proj-card">
       <div class="cell-head"><span class="id">CELL A2 · PRODUCTSQUADS</span><span class="st"><span class="led"></span>LIVE TICKETS</span></div>
       <div class="win" data-w="va" role="img" aria-label="Animated mock-up of the Agentic QA Validation Platform issuing a verdict">
-        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><img src="icons/azuredevops.svg" alt=""><span class="ttl">AI Output Validation · evidence check</span><span class="pill">LIVE</span></div>
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><img src="icons/azuredevops.svg" alt=""><span class="ttl">LLM Output Evaluation · guardrails + evaluator agents</span><span class="pill">LIVE</span></div>
         <div class="win-body w-va">
           <div>
-            <div class="lbl">Ticket</div>
+            <div class="lbl">Input artifact</div>
             <div class="jcard fadein"><div class="k"><img class="ico" src="icons/jira.svg" alt="Jira"><span class="tk">MAPPING</span></div><div class="t tt">Rule Mapping update</div><div class="m">AI-generated artifact attached</div></div>
-            <div class="cls">classifier →<br><b class="ctype"></b></div>
+            <div class="cls">LLM classifier →<br><b class="ctype"></b></div>
           </div>
           <div class="va-pr">
             <div class="lbl">Evidence</div>
@@ -570,25 +571,26 @@
             </div>
           </div>
           <div>
-            <div class="lbl">Validators</div>
+            <div class="lbl">Evaluation</div>
             <div class="checks">
-              <div class="chk"><span class="m">✓</span>Artifact schema</div>
-              <div class="chk"><span class="m">✓</span>Mapping rules</div>
-              <div class="chk"><span class="m">✓</span>PR evidence linked</div>
-              <div class="chk"><span class="m">✓</span>QA agent review</div>
+              <div class="chk"><span class="m">✓</span>Schema guardrail</div>
+              <div class="chk"><span class="m">✓</span>Deterministic rules</div>
+              <div class="chk"><span class="m">✓</span>Evidence grounding</div>
+              <div class="chk"><span class="m">✓</span>LLM evaluator agent</div>
             </div>
           </div>
           <div class="stamp">PASS</div>
         </div>
       </div>
       <div class="proj-body">
-        <div class="proj-tag-line">AI Output Verification</div>
+        <div class="proj-tag-line">LLM Output Evaluation · Guardrails</div>
         <div class="proj-title">Agentic QA Validation Platform</div>
         <div class="proj-stack">Python · Django · LangGraph · LLMs · Jira REST API · Azure DevOps API · Langfuse</div>
         <ul class="proj-desc">
-          <li>Independent validation layer for AI-generated Rule Mapping and Document Mapping artifacts: classifies Jira tickets, collects PR evidence, runs deterministic checks, and routes work to specialist QA agents.</li>
-          <li>Evidence-based <b>PASS / FAIL / BLOCKED / REVIEW_REQUIRED</b> decisions, so no release-readiness claim is made without traceable evidence.</li>
-          <li>Used on live tickets, where it surfaced defects for engineering follow-up.</li>
+          <li><b>What I built:</b> an evaluation layer for AI-generated artifacts (Rule Mapping, Document Mapping) — an LLM classifier routes each input, then evidence is gathered through the Jira and Azure DevOps APIs.</li>
+          <li><b>Hybrid evaluation:</b> deterministic validators act as guardrails alongside specialist LLM evaluator agents, so model judgement is always checked against hard rules.</li>
+          <li><b>Structured verdicts:</b> every decision is <b>PASS / FAIL / BLOCKED / REVIEW_REQUIRED</b> with evidence attached, blocking unsupported or hallucinated readiness claims; all runs traced in Langfuse.</li>
+          <li><b>Result:</b> on live tickets it caught defects in AI-generated output and routed them for engineering follow-up.</li>
         </ul>
       </div>
     </div>
@@ -1003,7 +1005,7 @@
     set(2,'on','EXECUTING');
     for(let i=0;i<rows.length;i++){
       const r=rows[i]; r.classList.add('flash'); badge(r,'b-r','RUNNING',true);
-      if(i===1) set(3,'on','QUERYING');
+      if(i===1) set(3,'on','VERIFYING');
       await w.nap(780);
       if(i===1) set(3,'done','DONE ✓');
       if(i===3){ badge(r,'b-f','FAIL'); await w.nap(500); toast.classList.add('show'); badge(r,'b-x','REPAIRING',true); await w.nap(1500);
