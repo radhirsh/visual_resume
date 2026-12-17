@@ -352,6 +352,40 @@
   .dock-actions{display:flex;gap:10px;flex-wrap:wrap;}
   @media (max-width:760px){.dock{grid-template-columns:1fr;}}
 
+
+  /* ===== DOWNLOAD BUTTON ANIMATION ===== */
+  .dl{position:relative;overflow:hidden;isolation:isolate;}
+  .dl::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:-1;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 3.2s ease-in-out infinite;}
+  @keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
+  .dl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;z-index:-1;background:rgba(10,13,20,.22);}
+  .dl .dl-ico{animation:drop 1.4s ease-in-out infinite;}
+  .dl.going::before{animation:dlfill 1s ease forwards;}
+  @keyframes dlfill{to{width:100%}}
+  .dl.going .dl-ico{animation:plunge .5s ease-in infinite;}
+  @keyframes plunge{0%{transform:translateY(-9px);opacity:0}60%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+  .dl.done{background:#3ddc84!important;border-color:#3ddc84!important;color:#0A0D14!important;animation:pop .45s cubic-bezier(.2,.9,.3,1.6);}
+  @keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .dl.done .dl-ico{display:none;}
+  .spark{position:fixed;width:6px;height:6px;border-radius:1px;pointer-events:none;z-index:200;animation:spark .8s ease-out forwards;}
+  @keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+
+  /* ===== CORNER BUDDY: me, a laptop, and an agent ===== */
+  #buddy{position:fixed;right:10px;bottom:6px;width:178px;height:178px;z-index:90;cursor:pointer;user-select:none;
+    opacity:0;transform:translateY(30px);transition:opacity .6s ease 1.2s,transform .6s cubic-bezier(.2,.9,.3,1.2) 1.2s;-webkit-tap-highlight-color:transparent;}
+  #buddy.in{opacity:1;transform:none;}
+  #buddy.off{opacity:0;pointer-events:none;transform:translateY(30px);transition-delay:0s;}
+  #buddy svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));}
+  #buddy .bubble{position:absolute;right:90%;bottom:66%;max-width:168px;width:max-content;background:#111a2b;border:1px solid #2E7B71;color:#E9EDF4;
+    font:600 11.5px 'Inter',sans-serif;line-height:1.35;padding:8px 11px;border-radius:10px 10px 2px 10px;box-shadow:0 10px 24px rgba(0,0,0,.5);
+    opacity:0;transform:translateY(8px) scale(.9);transform-origin:100% 100%;transition:all .3s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;}
+  #buddy .bubble.show{opacity:1;transform:none;}
+  #buddy .bubble b{color:#5EEAD4;}
+  #buddy .x{position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#131b2c;border:1px solid #26324c;color:#8E98AE;font:700 11px/16px 'Inter';text-align:center;opacity:0;transition:opacity .2s;}
+  #buddy:hover .x{opacity:1;}
+  @media (min-width:981px){.hero-stats{right:calc(5vw + 170px);}}
+  @media (max-width:700px){#buddy{width:118px;height:118px;right:4px;bottom:2px;}#buddy .bubble{font-size:10px;max-width:128px;padding:6px 8px;}#buddy .x{opacity:1;}}
+
   /* ===== CONTACT / FOOTER ===== */
   .contact-section{text-align:center;padding-top:90px;padding-bottom:60px;}
   .contact-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:-.02em;margin-bottom:24px;}
@@ -385,7 +419,7 @@
   </div>
   <div class="nav-right">
     <a class="nav-cta ghost" href="https://github.com/radhirsh" target="_blank" rel="noopener">GitHub ↗</a>
-    <a class="nav-cta solid" href="Sridhar_S_Resume.pdf" download="Sridhar_S_Resume.pdf"><span class="dl-ico"></span>Résumé</a>
+    <a class="dl nav-cta solid" href="Sridhar_S_Resume.pdf" download="Sridhar_S_Resume.pdf"><span class="dl-ico"></span><span class="dl-t">Résumé</span></a>
   </div>
 </nav>
 
@@ -397,7 +431,7 @@
     <h1 class="hero-title">I build <span class="accent">AI agents</span><br>on a <span class="type" id="typer">production line.</span></h1>
     <p class="hero-sub">I design and ship <b>production-grade multi-agent platforms</b>: supervisor–child orchestration, event-driven pipelines, agentic QA/UAT validation, and human-in-the-loop governance, running live in enterprise finance, defense, and software-release environments.</p>
     <div class="hero-actions">
-      <a class="btn-primary" href="Sridhar_S_Resume.pdf" download="Sridhar_S_Resume.pdf"><span class="dl-ico"></span>Download résumé</a>
+      <a class="dl btn-primary" href="Sridhar_S_Resume.pdf" download="Sridhar_S_Resume.pdf"><span class="dl-ico"></span><span class="dl-t">Download résumé</span></a>
       <a class="btn-ghost" href="#projects">Tour the factory</a>
       <a class="btn-ghost" href="https://github.com/radhirsh" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
@@ -688,14 +722,14 @@
   <div class="section-head"><span class="bay">BAY 04</span><h2 class="section-title">Parts Inventory · Skills</h2><div class="section-line"></div></div>
   <div class="skills-grid">
     <div class="skill-cell reveal"><span class="bin">BIN 01</span><div class="skill-cat">Agentic AI & Orchestration</div><div class="skill-chips"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">AutoGen</span><span class="chip">CrewAI</span><span class="chip">MCP</span><span class="chip">Multi-Agent Systems</span><span class="chip">Agent Governance</span></div></div>
-    <div class="skill-cell reveal"><span class="bin">BIN 02</span><div class="skill-cat">LLM & GenAI</div><div class="skill-chips"><span class="chip">GPT-4o</span><span class="chip">Azure OpenAI</span><span class="chip">Ollama</span><span class="chip">NVIDIA AI</span><span class="chip">Prompt Engineering</span><span class="chip">LoRA / PEFT</span><span class="chip">NLP</span></div></div>
+    <div class="skill-cell reveal"><span class="bin">BIN 02</span><div class="skill-cat">LLM & GenAI</div><div class="skill-chips"><span class="chip">GPT-4o</span><span class="chip">Azure OpenAI</span><span class="chip">Ollama</span><span class="chip">Qwen</span><span class="chip">NVIDIA AI</span><span class="chip">Prompt Engineering</span><span class="chip">LoRA / PEFT</span><span class="chip">NLP</span></div></div>
     <div class="skill-cell reveal"><span class="bin">BIN 03</span><div class="skill-cat">RAG & Vector Stores</div><div class="skill-chips"><span class="chip">FAISS</span><span class="chip">Pinecone</span><span class="chip">Chroma</span><span class="chip">Milvus</span><span class="chip">Mem0</span><span class="chip">Hybrid Retrieval</span></div></div>
     <div class="skill-cell reveal"><span class="bin">BIN 04</span><div class="skill-cat">Evaluation & Observability</div><div class="skill-chips"><span class="chip">Langfuse</span><span class="chip">RAGAS</span><span class="chip">Confidence Scoring</span><span class="chip">Feedback Loops</span></div></div>
     <div class="skill-cell reveal"><span class="bin">BIN 05</span><div class="skill-cat">Document Intelligence</div><div class="skill-chips"><span class="chip">Azure Doc Intelligence</span><span class="chip">OCR</span><span class="chip">Invoice Extraction</span><span class="chip">PO–GRN Reconciliation</span></div></div>
     <div class="skill-cell reveal"><span class="bin">BIN 06</span><div class="skill-cat">QA & Test Automation</div><div class="skill-chips"><span class="chip">Playwright</span><span class="chip">Windows UI Automation</span><span class="chip">WinRM</span><span class="chip">Zephyr</span><span class="chip">UAT Validation</span><span class="chip">Regression Automation</span></div></div>
     <div class="skill-cell reveal"><span class="bin">BIN 07</span><div class="skill-cat">DevOps & Tools</div><div class="skill-chips"><span class="chip">Azure DevOps</span><span class="chip">Azure Pipelines</span><span class="chip">Docker</span><span class="chip">SAST / Dependency Scanning</span><span class="chip">Git / GitHub</span><span class="chip">Jira / Confluence</span></div></div>
     <div class="skill-cell reveal"><span class="bin">BIN 08</span><div class="skill-cat">Languages & Data</div><div class="skill-chips"><span class="chip">Python</span><span class="chip">SQL Server</span><span class="chip">PowerShell</span><span class="chip">MySQL</span><span class="chip">OpenCV</span></div></div>
-    <div class="skill-cell reveal"><span class="bin">BIN 09</span><div class="skill-cat">Enterprise & Cloud</div><div class="skill-chips"><span class="chip">Event-Driven Arch.</span><span class="chip">Celery / Redis</span><span class="chip">Azure Functions</span><span class="chip">GCP</span><span class="chip">FastAPI</span><span class="chip">Django</span></div></div>
+    <div class="skill-cell reveal"><span class="bin">BIN 09</span><div class="skill-cat">Enterprise & Cloud</div><div class="skill-chips"><span class="chip">Event-Driven Arch.</span><span class="chip">Celery / Redis</span><span class="chip">Azure Functions</span><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">FastAPI</span><span class="chip">Django</span></div></div>
   </div>
 </section>
 
@@ -738,7 +772,7 @@
       <div class="meta">Sridhar_S_Resume.pdf · 4 pages · also on <a href="https://github.com/radhirsh/visual_resume/blob/main/Sridhar_S_Resume.pdf" target="_blank" rel="noopener" style="color:var(--teal)">GitHub</a></div>
     </div>
     <div class="dock-actions">
-      <a class="btn-primary" href="Sridhar_S_Resume.pdf" download="Sridhar_S_Resume.pdf"><span class="dl-ico"></span>Download PDF</a>
+      <a class="dl btn-primary" href="Sridhar_S_Resume.pdf" download="Sridhar_S_Resume.pdf"><span class="dl-ico"></span><span class="dl-t">Download PDF</span></a>
       <a class="btn-ghost" href="Sridhar_S_Resume.pdf" target="_blank" rel="noopener">View ↗</a>
     </div>
   </div>
@@ -749,17 +783,89 @@
   <p class="contact-sub">Open to roles and collaborations in agentic AI, multi-agent orchestration, AI quality engineering, and enterprise GenAI automation.</p>
   <div class="contact-links">
     <a class="btn-primary" href="mailto:sridharsukumar2001@gmail.com">sridharsukumar2001@gmail.com</a>
-    <a class="btn-ghost btn-amber" href="Sridhar_S_Resume.pdf" download="Sridhar_S_Resume.pdf"><span class="dl-ico"></span>Résumé PDF</a>
+    <a class="dl btn-ghost btn-amber" href="Sridhar_S_Resume.pdf" download="Sridhar_S_Resume.pdf"><span class="dl-ico"></span><span class="dl-t">Résumé PDF</span></a>
     <a class="btn-ghost" href="https://linkedin.com/in/sridhar-s-076337178" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a class="btn-ghost" href="https://github.com/radhirsh" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </section>
 
 <footer>
-  <span>© 2026 Sridhar S — Senior AI Automation Engineer</span>
+  <span>© 2027 Sridhar S — Senior AI Automation Engineer</span>
   <span><a href="https://github.com/radhirsh/visual_resume" target="_blank" rel="noopener">source on GitHub ↗</a></span>
   <span>Hyderabad, India · +91 63797 24824</span>
 </footer>
+
+
+<div id="buddy" role="img" aria-label="Cartoon of Sridhar sitting in the corner typing on a laptop while an AI agent pops out of the screen">
+  <div class="bubble"></div>
+  <span class="x" title="Hide">×</span>
+  <svg viewBox="0 0 220 220" aria-hidden="true">
+    <defs>
+      <linearGradient id="b-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#4C9AFF"/></linearGradient>
+      <radialGradient id="b-glow"><stop offset="0" stop-color="#5EEAD4" stop-opacity=".55"/><stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- the corner -->
+    <path d="M208 30V198H24" fill="none" stroke="#2a3654" stroke-width="2"/>
+    <path d="M208 198l8 10M24 198l-10 10" stroke="#1c2740" stroke-width="2"/>
+    <ellipse cx="132" cy="199" rx="74" ry="6" fill="#000" opacity=".4"/>
+    <!-- far leg -->
+    <path d="M164 172 L118 146 L110 190" fill="none" stroke="#1B2749" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M112 193 L90 195" stroke="#d7dde8" stroke-width="9" stroke-linecap="round"/>
+    <!-- torso: sleeveless teal top with dark shoulder panel -->
+    <path d="M150 106 C138 108 134 120 136 134 L142 178 H184 L186 124 C186 110 172 104 150 106Z" fill="#4E9C96"/>
+    <path d="M150 106 C172 104 186 110 186 124 L186 132 C172 124 160 116 150 106Z" fill="#2C4A5A"/>
+    <!-- neck + head -->
+    <path d="M146 92 h14 v18 q-7 5 -14 0z" fill="#96633F"/>
+    <g id="b-head">
+      <ellipse cx="170" cy="78" rx="4.5" ry="6.5" fill="#96633F"/>
+      <path d="M130 72 C130 54 142 46 152 46 C166 46 172 58 172 74 C172 92 162 102 150 102 C138 102 130 90 130 72Z" fill="#B07A52"/>
+      <!-- tall swept-up hair -->
+      <path d="M128 68 C120 40 138 22 156 26 C164 18 184 30 178 50 C182 58 178 70 173 76 C173 62 168 56 160 55 C150 60 138 58 133 56 C131 60 130 64 128 68Z" fill="#15161C"/>
+      <path d="M140 34 C148 28 158 28 166 34 M136 44 C146 36 160 36 172 44" stroke="#2a2c36" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- brows, eyes -->
+      <path d="M134 66 q5 -4 10 -1 M149 65 q5 -3 10 0" stroke="#15161C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <g id="b-eyes" style="transform-origin:147px 73px"><ellipse cx="139" cy="73" rx="2.6" ry="3.2" fill="#15161C"/><ellipse cx="154" cy="73" rx="2.6" ry="3.2" fill="#15161C"/><circle cx="138.2" cy="72" r=".9" fill="#fff"/><circle cx="153.2" cy="72" r=".9" fill="#fff"/></g>
+      <path d="M144 76 q-4 6 0 8" stroke="#96633F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- big smile -->
+      <path d="M136 86 Q146 97 158 86 Q147 90 136 86Z" fill="#fff" stroke="#5b2f22" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- goatee -->
+      <path d="M142 97 Q147 104 153 97 Q147 100 142 97Z" fill="#15161C"/>
+      <path d="M133 84 q2 10 9 15 M161 84 q-1 9 -7 14" stroke="#15161C" stroke-width="1" opacity=".35" fill="none"/>
+    </g>
+    <!-- screen light on face -->
+    <ellipse cx="128" cy="104" rx="46" ry="40" fill="url(#b-glow)" opacity=".5" id="b-light"/>
+    <!-- laptop on the lap -->
+    <g id="b-lap">
+      <path d="M98 148 L146 158 L150 151 L102 141Z" fill="#cfd6e4"/>
+      <path d="M98 148 L146 158 L146 161 L98 151Z" fill="#8892a8"/>
+      <path d="M102 141 L98 148 L84 104 L90 98Z" fill="#2a3654"/>
+      <path d="M90 98 L102 141 L116 136 L104 93Z" fill="url(#b-scr)"/>
+      <path d="M96 104 l8 -3 M98 111 l11 -4 M100 118 l7 -2.5 M102 125 l10 -3.5" stroke="#0A0D14" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+      <ellipse id="b-portal" cx="103" cy="116" rx="13" ry="22" fill="#fff" opacity="0" transform="rotate(-16 103 116)"/>
+    </g>
+    <!-- arms + typing hands -->
+    <path d="M160 114 L166 144 L132 148" fill="none" stroke="#96633F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="b-h2"><circle cx="130" cy="148" r="5.5" fill="#96633F"/></g>
+    <!-- near leg (the bouncing one) -->
+    <path id="b-near" d="M168 176 L116 150 L108 190" fill="none" stroke="#24325E" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="b-shoe" d="M110 194 L86 197" stroke="#f1f4f9" stroke-width="10" stroke-linecap="round"/>
+    <path d="M152 112 L156 142 L124 144" fill="none" stroke="#B07A52" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="b-h1"><circle cx="122" cy="144" r="6" fill="#B07A52"/></g>
+    <!-- the agent that climbs out of the screen -->
+    <path id="b-trail" d="" stroke="#5EEAD4" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" fill="none" opacity="0"/>
+    <g id="b-bot" opacity="0">
+      <circle r="30" fill="url(#b-glow)"/>
+      <path d="M0 -15 V-25" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round"/><circle cy="-27" r="3.4" fill="#F4A261" id="b-ant"/>
+      <path d="M-18 2 L-27 10" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round"/>
+      <g id="b-wave"><path d="M18 2 L28 -9" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round"/><circle cx="29" cy="-10" r="2.6" fill="#5EEAD4"/></g>
+      <rect x="-18" y="-15" width="36" height="31" rx="9" fill="#0F2A2E" stroke="#5EEAD4" stroke-width="2.4"/>
+      <circle cx="-7.5" cy="-2" r="5" fill="#E9EDF4"/><circle cx="7.5" cy="-2" r="5" fill="#E9EDF4"/>
+      <g id="b-pup"><circle cx="-7.5" cy="-2" r="2.3" fill="#0A0D14"/><circle cx="7.5" cy="-2" r="2.3" fill="#0A0D14"/></g>
+      <path d="M-6 8 Q0 13 6 8" stroke="#5EEAD4" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M-8 18 L-10 25 M8 18 L10 25" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div>
 
 <script>
 (function(){
@@ -1016,6 +1122,80 @@
     new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0}).observe(hero);
     addEventListener('resize',layout);
     layout(); requestAnimationFrame(frame);
+  })();
+
+
+  /* ================= DOWNLOAD BUTTONS ================= */
+  let buddySay = ()=>{};
+  document.querySelectorAll('a.dl').forEach(a=>{
+    const lab=a.querySelector('.dl-t'), orig=lab.textContent;
+    a.addEventListener('click',()=>{
+      if(a.classList.contains('going')) return;
+      a.style.minWidth=a.offsetWidth+'px'; a.style.justifyContent='center'; a.classList.remove('done'); a.classList.add('going'); lab.textContent='Downloading…';
+      setTimeout(()=>{ a.classList.remove('going'); a.classList.add('done'); lab.textContent='Saved ✓';
+        if(!reduce){ const r=a.getBoundingClientRect(); for(let i=0;i<14;i++){ const sp=document.createElement('i'); sp.className='spark';
+          sp.style.left=(r.left+r.width/2)+'px'; sp.style.top=(r.top+r.height/2)+'px'; sp.style.background=[TEAL,AMBER,'#3ddc84',VIOLET][i%4];
+          const an=i/14*Math.PI*2, d=40+Math.random()*50; sp.style.setProperty('--dx',Math.cos(an)*d+'px'); sp.style.setProperty('--dy',Math.sin(an)*d+'px');
+          document.body.appendChild(sp); setTimeout(()=>sp.remove(),850);} }
+        buddySay('Résumé delivered <b>✓</b>');
+      }, reduce?0:1000);
+      setTimeout(()=>{ a.classList.remove('done'); lab.textContent=orig; }, 3400);
+    });
+  });
+
+  /* ================= CORNER BUDDY ================= */
+  (function(){
+    const root=document.getElementById('buddy'); if(!root) return;
+    const q=s=>root.querySelector(s), near=q('#b-near'), shoe=q('#b-shoe'), lap=q('#b-lap'), h1=q('#b-h1'), h2=q('#b-h2'), bot=q('#b-bot'), portal=q('#b-portal'),
+          bub=q('.bubble'), eyes=q('#b-eyes'), wave=q('#b-wave'), pup=q('#b-pup'), trail=q('#b-trail'), light=q('#b-light'), ant=q('#b-ant'), head=q('#b-head');
+    const MSG=['Agent online <b>✓</b>','Ingest → Plan → Build → Verify','I ship agents to <b>production</b>','Need an agent built? Say hi 👋','Grab the résumé <b>↓</b>'];
+    const S={x:103,y:116}, F={x:56,y:52};
+    let mi=0, state='type', ts=0, t=0, last=performance.now(), mx=0, my=0, forced=null;
+    const back=k=>{const c=1.70158;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);};
+    function say(html){ bub.innerHTML = html || MSG[mi++%MSG.length]; bub.classList.add('show'); }
+    function go(st){ state=st; ts=0; if(st==='float') say(forced), forced=null; if(st==='dive'||st==='type') bub.classList.remove('show'); }
+    buddySay = html => { forced=html; if(state==='float'){ say(html); forced=null; ts=0.4; } else if(state==='type') go('emerge'); };
+    root.addEventListener('click',e=>{ if(e.target.classList.contains('x')){ root.classList.add('off'); return; }
+      if(state==='type') go('emerge'); else if(state==='float'){ say(); ts=0.3; } });
+    addEventListener('mousemove',e=>{ const r=root.getBoundingClientRect(); mx=e.clientX-(r.left+r.width*.3); my=e.clientY-(r.top+r.height*.25); },{passive:true});
+    setTimeout(()=>root.classList.add('in'),300);
+
+    function place(x,y,sc,rot,op){ bot.setAttribute('transform',`translate(${x} ${y}) rotate(${rot}) scale(${sc})`); bot.setAttribute('opacity',op); }
+    function frame(n){
+      requestAnimationFrame(frame);
+      const dt=Math.min(.05,(n-last)/1000); last=n; if(document.hidden) return; t+=dt; ts+=dt;
+      if(reduce){ place(F.x,F.y,1,0,1); if(!bub.classList.contains('show')) say(MSG[0]); return; }
+      // bouncing leg: heel taps, toe stays planted
+      const b=Math.abs(Math.sin(t*10.5));
+      near.setAttribute('d',`M168 176 L${116} ${150-6.5*b} L${108+1.2*b} ${190-5*b}`);
+      shoe.setAttribute('d',`M${110+1.2*b} ${194-5*b} L86 197`);
+      lap.setAttribute('transform',`translate(0 ${-1.7*b}) rotate(${-.9*b} 124 150)`);
+      // typing hands (slow down while watching the agent)
+      const busy = state==='type'||state==='emerge' ? 1 : .35;
+      h1.setAttribute('transform',`translate(${Math.sin(t*7)*2.5*busy} ${Math.sin(t*24)>0?-2.6*busy:0})`);
+      h2.setAttribute('transform',`translate(${Math.cos(t*6)*2.5*busy} ${Math.sin(t*24)>0?0:-2.6*busy})`);
+      // blink + head: looks up at the agent while it floats
+      eyes.style.transform = (t%3.7<.13) ? 'scaleY(.1)' : 'scaleY(1)';
+      head.setAttribute('transform',`rotate(${state==='float'?-5+Math.sin(t*2)*1.2:Math.sin(t*1.3)*1.5} 152 98)`);
+      light.setAttribute('opacity', .42+.1*Math.sin(t*9)+(state!=='type'?.25:0));
+      // agent state machine
+      if(state==='type'){ place(S.x,S.y,.1,0,0); portal.setAttribute('opacity',0); trail.setAttribute('opacity',0); if(ts>3) go('emerge'); }
+      else if(state==='emerge'){ const k=Math.min(1,ts/.95), e=back(k);
+        place(S.x+(F.x-S.x)*e, S.y+(F.y-S.y)*e, .12+.88*e, (1-k)*-140, Math.min(1,k*2.5));
+        portal.setAttribute('opacity',(1-k)*.95); if(k>=1) go('float'); }
+      else if(state==='float'){ const x=F.x+Math.sin(t*1.3)*5, y=F.y+Math.sin(t*2.6)*5;
+        place(x,y,1,Math.sin(t*1.9)*7,1);
+        wave.setAttribute('transform',`rotate(${Math.sin(t*11)*24} 18 2)`);
+        const d=Math.hypot(mx,my)||1; pup.setAttribute('transform',`translate(${mx/d*1.9} ${my/d*1.9})`);
+        ant.setAttribute('fill', Math.sin(t*8)>0?'#F4A261':'#5EEAD4');
+        trail.setAttribute('d',`M${S.x} ${S.y-18} Q ${S.x-24} ${y+34} ${x+10} ${y+24}`); trail.setAttribute('opacity',.55); trail.setAttribute('stroke-dashoffset',-t*22);
+        portal.setAttribute('opacity',.18+.12*Math.sin(t*6));
+        if(ts>4.6) go('dive'); }
+      else if(state==='dive'){ const k=Math.min(1,ts/.55), e=k*k;
+        place(F.x+(S.x-F.x)*e, F.y+(S.y-F.y)*e, 1-.88*e, e*160, 1-e*.6);
+        portal.setAttribute('opacity',e*.9); trail.setAttribute('opacity',(1-k)*.5); if(k>=1) go('type'); }
+    }
+    requestAnimationFrame(frame);
   })();
 
   /* ================= PROJECT CELLS: realistic animated app mock-ups ================= */
