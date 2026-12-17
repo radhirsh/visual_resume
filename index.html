@@ -163,10 +163,146 @@
     font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;color:var(--text-faint);background:var(--bg-soft);}
   .cell-head .id{color:var(--amber);}
   .cell-head .st{display:flex;align-items:center;gap:7px;color:var(--teal);}
-  .mini-line{display:block;width:100%;height:150px;background:
-      linear-gradient(rgba(94,234,212,.035) 1px,transparent 1px) 0 0/18px 18px,
-      linear-gradient(90deg,rgba(94,234,212,.035) 1px,transparent 1px) 0 0/18px 18px,#0B0F17;
-    border-bottom:1px solid var(--line);}
+  /* ===== PROJECT APP WINDOWS (realistic animated mockups) ===== */
+  .win{position:relative;margin:16px 16px 0;border:1px solid #26324c;border-radius:10px;background:linear-gradient(180deg,#0f1626,#0a101a);overflow:hidden;container-type:inline-size;box-shadow:0 14px 34px rgba(0,0,0,.4);}
+  .win-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#131b2c;border-bottom:1px solid #222c42;font:600 11px 'Inter',sans-serif;color:#c9d2e3;white-space:nowrap;}
+  .win-bar .dots{display:flex;gap:5px;margin-right:4px}
+  .win-bar .dots i{width:9px;height:9px;border-radius:50%;display:block}
+  .win-bar .dots i:nth-child(1){background:#ff5f57}.win-bar .dots i:nth-child(2){background:#febc2e}.win-bar .dots i:nth-child(3){background:#28c840}
+  .win-bar img{width:15px;height:15px}
+  .win-bar .ttl{overflow:hidden;text-overflow:ellipsis}
+  .pill{margin-left:auto;font:600 9.5px 'JetBrains Mono',monospace;padding:3px 8px;border-radius:20px;background:rgba(40,200,64,.12);color:#3ddc84;display:flex;gap:6px;align-items:center;flex-shrink:0}
+  .pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.2s infinite}
+  .win-body{height:256px;position:relative;padding:12px;display:grid;gap:10px;font-family:'Inter',sans-serif;}
+  .ico{width:16px;height:16px;flex-shrink:0}
+  .lbl{white-space:nowrap;overflow:hidden;font:600 9px 'JetBrains Mono',monospace;color:#6b7690;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .fadein{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+  .fadein.show{opacity:1;transform:none}
+  .spin{width:9px;height:9px;border:2px solid rgba(76,154,255,.3);border-top-color:#4C9AFF;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .toast{position:absolute;right:12px;bottom:12px;padding:7px 11px;border-radius:7px;font:600 11px 'Inter',sans-serif;display:flex;gap:8px;align-items:center;
+    opacity:0;transform:translateY(12px) scale(.96);transition:all .35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 8px 20px rgba(0,0,0,.4);z-index:5}
+  .toast.show{opacity:1;transform:none}
+  .toast.amber{background:#2b1f12;border:1px solid #8a5a34;color:#F4A261}
+  .toast.green{background:#0f2a1c;border:1px solid #1f7a4a;color:#3ddc84}
+
+  /* jira-like card */
+  .jcard{background:#0c1a33;border:1px solid #1d3a6b;border-left:3px solid #2684FF;border-radius:6px;padding:8px 9px;}
+  .jcard .k{display:flex;align-items:center;gap:6px;font:700 10px 'JetBrains Mono',monospace;color:#4C9AFF}
+  .jcard .t{font-size:11.5px;color:#dfe6f3;margin-top:4px;line-height:1.35}
+  .jcard .m{font-size:10px;color:#7d8aa6;margin-top:3px}
+
+  /* --- W1 QA Scope --- */
+  .w-qs{grid-template-columns:40% 1fr;grid-template-rows:1fr auto}
+  .qs-chain{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+  .step{display:flex;align-items:center;gap:7px;padding:4px 7px;border:1px solid #1f2a3f;border-radius:6px;font-size:10.5px;color:#7d8aa6;transition:all .3s}
+  .step .st{margin-left:auto;font:600 8.5px 'JetBrains Mono',monospace;color:#4b5670}
+  .step.on{border-color:#2E7B71;background:rgba(94,234,212,.07);color:#E9EDF4}
+  .step.on .st{color:#5EEAD4}
+  .step.done .st{color:#3ddc84}
+  .tests{display:flex;flex-direction:column;gap:4px}
+  .trow{display:grid;grid-template-columns:52px 1fr 78px;align-items:center;gap:6px;padding:5px 7px;border-radius:5px;background:#0e1524;border:1px solid #1a2438;font-size:10.5px;color:#b8c2d6;transition:background .3s}
+  .trow .id{font:600 9.5px 'JetBrains Mono',monospace;color:#6b7690}
+  .trow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{justify-self:end;font:700 8.5px 'JetBrains Mono',monospace;padding:3px 6px;border-radius:4px;display:flex;align-items:center;gap:5px;letter-spacing:.04em}
+  .b-q{color:#6b7690;background:#151d2e}.b-r{color:#4C9AFF;background:rgba(76,154,255,.12)}.b-p{color:#3ddc84;background:rgba(61,220,132,.12)}
+  .b-f{color:#F07178;background:rgba(240,113,120,.14)}.b-x{color:#F4A261;background:rgba(244,162,97,.14)}
+  .trow.flash{background:#13233a}
+  .qs-foot{grid-column:1/-1;display:flex;align-items:center;gap:10px;font:600 10px 'JetBrains Mono',monospace;color:#8E98AE}
+  .bar{flex:1;height:6px;border-radius:3px;background:#1a2336;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2684FF,#5EEAD4);transition:width .5s ease}
+  .qs-foot b{color:#E9EDF4;font-size:12px}
+  .shots{display:flex;gap:4px}
+  .shots i{width:18px;height:13px;border-radius:2px;background:linear-gradient(#2a3a5a 30%,#1b2538 30%);border:1px solid #2c3b58;opacity:0;transform:scale(.6);transition:all .3s}
+  .shots i.show{opacity:1;transform:none}
+  @container (max-width:430px){.w-qs{grid-template-columns:1fr}.qs-left{display:none}}
+
+  /* --- W2 Validation --- */
+  .w-va{grid-template-columns:30% 34% 1fr}
+  .cls{margin-top:8px;font:600 9.5px 'JetBrains Mono',monospace;color:#6b7690}
+  .cls b{display:inline-block;margin-top:4px;color:#A78BFA;background:rgba(167,139,250,.12);padding:3px 6px;border-radius:4px;min-height:17px}
+  .pr{background:#0e1524;border:1px solid #1d2a42;border-radius:6px;overflow:hidden}
+  .pr-h{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #1d2a42;font:600 10px 'Inter',sans-serif;color:#cfd8ea}
+  .pr-h .n{margin-left:auto;font:600 9px 'JetBrains Mono',monospace;color:#6b7690}
+  .diff{padding:5px 0;font:500 9.5px 'JetBrains Mono',monospace;line-height:1.75}
+  .diff div{padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .3s}
+  .diff div.show{opacity:1}
+  .diff .a{background:rgba(61,220,132,.09);color:#7ee2a8}.diff .d{background:rgba(240,113,120,.09);color:#f39ba0}.diff .c{color:#6b7690}
+  .checks{display:flex;flex-direction:column;gap:5px}
+  .chk{display:flex;align-items:center;gap:7px;font-size:10.5px;color:#7d8aa6;padding:4px 0;border-bottom:1px dashed #1c2639}
+  .chk .m{width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 9px 'Inter';flex-shrink:0;border:1px solid #2a3550;color:transparent}
+  .chk.ok{color:#cfd8ea}.chk.ok .m{background:#3ddc84;border-color:#3ddc84;color:#0a0d14}
+  .chk.bad{color:#cfd8ea}.chk.bad .m{background:#F07178;border-color:#F07178;color:#0a0d14}
+  .chk.warn .m{background:#F4A261;border-color:#F4A261;color:#0a0d14}
+  .chk.blk .m{background:#5b6478;border-color:#5b6478;color:#0a0d14}
+  .chk.run .m{border-color:#4C9AFF;border-top-color:transparent;animation:spin .7s linear infinite}
+  .stamp{position:absolute;right:16px;bottom:14px;font:800 15px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:6px 12px;border:2.5px solid;border-radius:6px;transform:rotate(-8deg) scale(1.8);opacity:0;transition:all .35s cubic-bezier(.2,.9,.3,1.3);background:rgba(10,13,20,.85)}
+  .stamp.show{opacity:1;transform:rotate(-8deg) scale(1)}
+  @container (max-width:430px){.w-va{grid-template-columns:42% 1fr}.va-pr{display:none}}
+
+  /* --- W3 AP --- */
+  .w-ap{grid-template-columns:29% 31% 1fr}
+  .inbox{display:flex;flex-direction:column;gap:4px}
+  .mail{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:center;padding:5px 6px;border-radius:5px;background:#0e1524;border:1px solid #1a2438;font-size:10px;color:#8E98AE;transition:all .35s}
+  .mail .av{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 9px 'Inter';color:#fff}
+  .mail b{display:block;color:#cfd8ea;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mail .att{display:inline-block;margin-top:2px;font:700 8px 'JetBrains Mono';color:#F07178;background:rgba(240,113,120,.12);padding:1px 4px;border-radius:3px}
+  .mail.new{border-color:#0A84FF;background:#0c1a33;box-shadow:0 0 0 1px rgba(10,132,255,.25)}
+  .mail.enter{animation:mailIn .5s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes mailIn{from{opacity:0;transform:translateY(-14px)}}
+  .paper{position:relative;background:#f4f6fa;border-radius:4px;padding:9px 10px;color:#1b2333;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.35);opacity:.25;transition:opacity .4s}
+  .paper.show{opacity:1}
+  .paper .hd{display:flex;justify-content:space-between;align-items:flex-start}
+  .paper .logo{width:24px;height:24px;border-radius:5px;background:linear-gradient(135deg,#F4A261,#e76f51)}
+  .paper h5{font:800 11px 'Inter';letter-spacing:.06em;color:#1b2333}
+  .paper .f{font-size:8.5px;color:#4a5568;margin-top:2px;position:relative;display:inline-block;padding:0 2px}
+  .paper .ln{height:4px;background:#d9dee8;border-radius:2px;margin-top:5px}
+  .paper table{width:100%;border-collapse:collapse;margin-top:7px;font-size:7.5px;color:#4a5568}
+  .paper td{padding:2px 0;border-bottom:1px solid #e2e6ee}.paper td:last-child{text-align:right}
+  .paper .tot{margin-top:6px;display:flex;justify-content:space-between;font:800 9px 'Inter'}
+  .hl{outline:1.5px solid transparent;border-radius:2px;transition:outline-color .3s,background .3s}
+  .hl.on{outline-color:#2684FF;background:rgba(38,132,255,.15)}
+  .laser{position:absolute;left:0;right:0;top:-6px;height:3px;background:#2684FF;box-shadow:0 0 12px 3px rgba(38,132,255,.6);opacity:0}
+  .laser.run{opacity:1;animation:laser 1.6s ease-in-out}
+  @keyframes laser{from{top:0}to{top:100%}}
+  .fields{display:flex;flex-direction:column;gap:4px}
+  .fld{display:grid;grid-template-columns:54px 1fr 28px;gap:6px;align-items:center;font-size:10px;padding:4px 6px;border-radius:5px;background:#0e1524;border:1px solid #1a2438}
+  .fld .k{color:#6b7690;font:600 8.5px 'JetBrains Mono'}
+  .fld .v{color:#E9EDF4;font-weight:600;white-space:nowrap;overflow:hidden;min-height:13px}
+  .fld .c{font:700 8.5px 'JetBrains Mono';color:#3ddc84;opacity:0;transition:opacity .3s;text-align:right}
+  .fld .c.show{opacity:1}
+  .match{display:flex;align-items:center;gap:4px;margin-top:6px}
+  .mchip{flex:1;text-align:center;font:700 8.5px 'JetBrains Mono';padding:5px 0;border-radius:5px;border:1px solid #26324c;color:#6b7690;transition:all .3s}
+  .mchip.ok{border-color:#1f7a4a;color:#3ddc84;background:rgba(61,220,132,.08)}
+  .mlink{width:10px;height:2px;background:#26324c;transition:background .3s}.mlink.ok{background:#3ddc84}
+  @container (max-width:430px){.w-ap{grid-template-columns:44% 1fr}.ap-inbox{display:none}}
+
+  /* --- W4 Airline --- */
+  .w-al{grid-template-columns:22% 24% 1fr}
+  .stack{position:relative;height:120px;margin-top:6px}
+  .doc{position:absolute;width:44px;height:56px;background:#f4f6fa;border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.4);padding:6px 5px}
+  .doc::before{content:'';display:block;height:5px;width:60%;background:#F4A261;border-radius:2px}
+  .doc i{display:block;height:3px;background:#d0d6e2;border-radius:2px;margin-top:4px}
+  .doc .tag{position:absolute;bottom:4px;left:4px;right:4px;font:800 6.5px 'JetBrains Mono';color:#fff;text-align:center;border-radius:2px;padding:1px 0}
+  .flyer{position:absolute;z-index:6;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .3s;pointer-events:none}
+  .sup{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+  .hex{width:74px;height:84px;background:rgba(94,234,212,.08);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+  .hexb{position:absolute;width:78px;height:88px;background:#2E7B71;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);z-index:-1}
+  .sup.pulse .hexb{background:#5EEAD4}
+  .hex img{width:22px;height:22px}
+  .hex span{font:700 8px 'JetBrains Mono';color:#5EEAD4;letter-spacing:.06em}
+  .ring{position:absolute;width:104px;height:104px;border:1px dashed rgba(94,234,212,.35);border-radius:50%;animation:spin 9s linear infinite}
+  .agents{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+  .ag{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:7px;background:#0e1524;border:1px solid #1a2438;transition:all .3s;font-size:10px;color:#b8c2d6}
+  .ag svg{width:20px;height:20px;flex-shrink:0}
+  .ag .n{font-weight:600;color:#E9EDF4;font-size:10.5px}
+  .ag .s{font:600 8px 'JetBrains Mono';color:#6b7690}
+  .ag .cnt{margin-left:auto;font:700 11px 'Space Grotesk';color:#E9EDF4}
+  .ag.hit{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 18px -4px var(--c);background:#111a2b}
+  .blob{grid-column:1/-1;display:flex;align-items:center;gap:7px;font:600 9.5px 'JetBrains Mono';color:#8E98AE;border-top:1px solid #1a2438;padding-top:7px;margin-top:2px}
+  .blob b{color:#E9EDF4}
+  .w-al-wrap{display:grid;grid-template-rows:1fr auto;height:100%}
+  @container (max-width:430px){.w-al{grid-template-columns:30% 1fr}.al-src{display:none}.ag .s{display:none}.blob .erp{display:none}}
   .proj-body{padding:26px 30px 30px;}
   .proj-tag-line{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px;}
   .proj-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin-bottom:12px;line-height:1.25;}
@@ -372,7 +508,32 @@
 
     <div class="proj-card">
       <div class="cell-head"><span class="id">CELL A1 · PRODUCTSQUADS</span><span class="st"><span class="led"></span>IN PRODUCTION</span></div>
-      <canvas class="mini-line" data-mode="counter" data-target="1818" data-label="TESTS EXECUTED" data-stations="RELEASE DIFF|TEST GEN|UAT RUN|QA VERIFY|EVIDENCE"></canvas>
+      <div class="win" data-w="qs" role="img" aria-label="Animated mock-up of a QA Scope Intelligence UAT run">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><img src="icons/playwright.svg" alt=""><span class="ttl">QA Scope Intelligence · Release UAT run</span><span class="pill">RUNNING</span></div>
+        <div class="win-body w-qs">
+          <div class="qs-left">
+            <div class="jcard fadein"><div class="k"><img class="ico" src="icons/jira.svg" alt="Jira">RELEASE · UPGRADE</div><div class="t">Product upgrade ready for client UAT</div></div>
+            <div class="qs-chain">
+              <div class="step"><img class="ico" src="icons/confluence.svg" alt="Confluence">Release agent<span class="st">IDLE</span></div>
+              <div class="step"><img class="ico" src="icons/langgraph.svg" alt="LangGraph">Test generator<span class="st">IDLE</span></div>
+              <div class="step"><img class="ico" src="icons/playwright.svg" alt="Playwright">UAT runner<span class="st">IDLE</span></div>
+              <div class="step"><img class="ico" src="icons/microsoftsqlserver.svg" alt="SQL Server">SQL verifier<span class="st">IDLE</span></div>
+            </div>
+          </div>
+          <div class="qs-right">
+            <div class="lbl">Generated UAT tests</div>
+            <div class="tests">
+              <div class="trow fadein"><span class="id">UAT-01</span><span class="nm">Label layout after upgrade</span><span class="badge b-q">QUEUED</span></div>
+              <div class="trow fadein"><span class="id">UAT-02</span><span class="nm">Custom SQL procedure preserved</span><span class="badge b-q">QUEUED</span></div>
+              <div class="trow fadein"><span class="id">UAT-03</span><span class="nm">XML configuration merge</span><span class="badge b-q">QUEUED</span></div>
+              <div class="trow fadein"><span class="id">UAT-04</span><span class="nm">Interface script execution</span><span class="badge b-q">QUEUED</span></div>
+              <div class="trow fadein"><span class="id">UAT-05</span><span class="nm">Desktop flow via WinRM + OCR</span><span class="badge b-q">QUEUED</span></div>
+            </div>
+          </div>
+          <div class="qs-foot"><span class="shots"><i></i><i></i><i></i><i></i><i></i></span><div class="bar"><i></i></div><span><b class="num">0</b> / 1,818 tests</span></div>
+          <div class="toast amber"><img class="ico" src="icons/python.svg" alt="Python">Developer agent: root cause → repair → rerun</div>
+        </div>
+      </div>
       <div class="proj-body">
         <div class="proj-tag-line">Autonomous UAT Validation</div>
         <div class="proj-title">QA Scope Intelligence</div>
@@ -387,7 +548,39 @@
 
     <div class="proj-card">
       <div class="cell-head"><span class="id">CELL A2 · PRODUCTSQUADS</span><span class="st"><span class="led"></span>LIVE TICKETS</span></div>
-      <canvas class="mini-line" data-mode="verdict" data-stations="JIRA TICKET|PR EVIDENCE|VALIDATORS|QA AGENTS"></canvas>
+      <div class="win" data-w="va" role="img" aria-label="Animated mock-up of the Agentic QA Validation Platform issuing a verdict">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><img src="icons/azuredevops.svg" alt=""><span class="ttl">AI Output Validation · evidence check</span><span class="pill">LIVE</span></div>
+        <div class="win-body w-va">
+          <div>
+            <div class="lbl">Ticket</div>
+            <div class="jcard fadein"><div class="k"><img class="ico" src="icons/jira.svg" alt="Jira"><span class="tk">MAPPING</span></div><div class="t tt">Rule Mapping update</div><div class="m">AI-generated artifact attached</div></div>
+            <div class="cls">classifier →<br><b class="ctype"></b></div>
+          </div>
+          <div class="va-pr">
+            <div class="lbl">Evidence</div>
+            <div class="pr fadein">
+              <div class="pr-h"><img class="ico" src="icons/azuredevops.svg" alt="Azure DevOps">Pull request<span class="n">3 files</span></div>
+              <div class="diff">
+                <div class="c">@@ mapping.json @@</div>
+                <div class="d">- "target": "LegacyField",</div>
+                <div class="a">+ "target": "ClientField",</div>
+                <div class="a">+ "rule": "by_document_type",</div>
+                <div class="c">&nbsp; "validate": true</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="lbl">Validators</div>
+            <div class="checks">
+              <div class="chk"><span class="m">✓</span>Artifact schema</div>
+              <div class="chk"><span class="m">✓</span>Mapping rules</div>
+              <div class="chk"><span class="m">✓</span>PR evidence linked</div>
+              <div class="chk"><span class="m">✓</span>QA agent review</div>
+            </div>
+          </div>
+          <div class="stamp">PASS</div>
+        </div>
+      </div>
       <div class="proj-body">
         <div class="proj-tag-line">AI Output Verification</div>
         <div class="proj-title">Agentic QA Validation Platform</div>
@@ -402,7 +595,41 @@
 
     <div class="proj-card">
       <div class="cell-head"><span class="id">CELL B1 · BRADSOL</span><span class="st"><span class="led"></span>SHIPPED</span></div>
-      <canvas class="mini-line" data-mode="gauge" data-target="92" data-label="EXTRACTION ACCURACY" data-stations="EMAIL|OCR|GPT-4o EXTRACT|3-WAY MATCH|ERP"></canvas>
+      <div class="win" data-w="ap" role="img" aria-label="Animated mock-up of an invoice going from inbox through OCR and extraction to ERP">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><img src="icons/outlook.svg" alt=""><span class="ttl">AP Command Center · inbox → ERP</span><span class="pill">AUTO</span></div>
+        <div class="win-body w-ap">
+          <div class="ap-inbox">
+            <div class="lbl"><img class="ico" src="icons/outlook.svg" alt="Outlook">Inbox · 5-min poll</div>
+            <div class="inbox">
+              <div class="mail slot" style="display:none"><span class="av" style="background:#0A84FF">V</span><span><b>Vendor Accounts</b>Invoice attached <span class="att">PDF</span></span></div>
+              <div class="mail"><span class="av" style="background:#7c5cff">P</span><span><b>Procurement</b>PO approved</span></div>
+              <div class="mail"><span class="av" style="background:#22a06b">W</span><span><b>Warehouse</b>GRN received</span></div>
+              <div class="mail"><span class="av" style="background:#c2410c">F</span><span><b>Finance Ops</b>Weekly close</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="lbl"><img class="ico" src="icons/azure.svg" alt="Azure">Document Intelligence</div>
+            <div class="paper">
+              <div class="hd"><div><h5>INVOICE</h5><span class="f hl" data-h="0">Supplier Co.</span><br><span class="f hl" data-h="1">No. INV-20931</span></div><div class="logo"></div></div>
+              <div class="ln" style="width:70%"></div><div class="ln" style="width:45%"></div>
+              <table><tr><td>Item A × 40</td><td>68,000</td></tr><tr><td>Item B × 25</td><td>37,500</td></tr><tr><td class="hl" data-h="3">GST 18%</td><td>18,990</td></tr></table>
+              <div class="tot"><span>TOTAL</span><span class="hl" data-h="2">₹1,24,490</span></div>
+              <div class="laser"></div>
+            </div>
+          </div>
+          <div>
+            <div class="lbl"><img class="ico" src="icons/openai.svg" alt="OpenAI">GPT-4o extraction</div>
+            <div class="fields">
+              <div class="fld"><span class="k">VENDOR</span><span class="v" data-t="Supplier Co."></span><span class="c">98%</span></div>
+              <div class="fld"><span class="k">INVOICE #</span><span class="v" data-t="INV-20931"></span><span class="c">97%</span></div>
+              <div class="fld"><span class="k">AMOUNT</span><span class="v" data-t="₹1,24,490"></span><span class="c">96%</span></div>
+              <div class="fld"><span class="k">TAX</span><span class="v" data-t="GST 18%"></span><span class="c">95%</span></div>
+            </div>
+            <div class="match"><span class="mchip">INVOICE</span><span class="mlink"></span><span class="mchip">PO</span><span class="mlink"></span><span class="mchip">GRN</span></div>
+          </div>
+          <div class="toast green">✓ 3-way match · posted to ERP</div>
+        </div>
+      </div>
       <div class="proj-body">
         <div class="proj-tag-line">Enterprise Finance Automation</div>
         <div class="proj-title">Accounts Payable Agentic AI Platform</div>
@@ -417,7 +644,29 @@
 
     <div class="proj-card">
       <div class="cell-head"><span class="id">CELL B2 · BRADSOL</span><span class="st"><span class="led"></span>SHIPPED</span></div>
-      <canvas class="mini-line" data-mode="fanout" data-children="BUS|CAR|HOTEL|INSURANCE|VISA|MISC"></canvas>
+      <div class="win" data-w="al" role="img" aria-label="Animated mock-up of a supervisor agent routing airline invoices to child agents">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><img src="icons/langgraph.svg" alt=""><span class="ttl">Airline Invoices · supervisor routing</span><span class="pill">ROUTING</span></div>
+        <div class="win-body w-al" style="grid-template-rows:1fr auto">
+          <div class="al-src">
+            <div class="lbl"><img class="ico" src="icons/outlook.svg" alt="Outlook">Invoices</div>
+            <div class="stack">
+              <div class="doc" style="left:14px;top:16px;transform:rotate(-7deg)"><i></i><i></i><i style="width:60%"></i></div>
+              <div class="doc" style="left:22px;top:10px;transform:rotate(4deg)"><i></i><i></i><i style="width:60%"></i></div>
+              <div class="doc src" style="left:18px;top:6px"><i></i><i></i><i style="width:60%"></i></div>
+            </div>
+          </div>
+          <div class="sup"><div class="ring"></div><div class="hex"><div class="hexb"></div><img class="ico" src="icons/langgraph.svg" alt="LangGraph"><span>SUPERVISOR</span></div></div>
+          <div class="agents">
+              <div class="ag" style="--c:#FACC15" data-cat="BUS" data-col="#FACC15"><svg viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 17v2M16 17v2"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/></svg><span><span class="n">Bus</span><br><span class="s">CHILD AGENT</span></span><span class="cnt">0</span></div>
+              <div class="ag" style="--c:#60A5FA" data-cat="CAR" data-col="#60A5FA"><svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.5-5h11L19 13M4 13h16v4H4zM7 17v2M17 17v2"/><circle cx="8" cy="15" r=".7"/><circle cx="16" cy="15" r=".7"/></svg><span><span class="n">Car</span><br><span class="s">CHILD AGENT</span></span><span class="cnt">0</span></div>
+              <div class="ag" style="--c:#C084FC" data-cat="HOTEL" data-col="#C084FC"><svg viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 18v-6a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg><span><span class="n">Hotel</span><br><span class="s">CHILD AGENT</span></span><span class="cnt">0</span></div>
+              <div class="ag" style="--c:#34D399" data-cat="INSURANCE" data-col="#34D399"><svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span><span class="n">Insurance</span><br><span class="s">CHILD AGENT</span></span><span class="cnt">0</span></div>
+              <div class="ag" style="--c:#FB7185" data-cat="VISA" data-col="#FB7185"><svg viewBox="0 0 24 24" fill="none" stroke="#FB7185" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg><span><span class="n">Visa</span><br><span class="s">CHILD AGENT</span></span><span class="cnt">0</span></div>
+              <div class="ag" style="--c:#94A3B8" data-cat="MISC" data-col="#94A3B8"><svg viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span><span class="n">Misc</span><br><span class="s">CHILD AGENT</span></span><span class="cnt">0</span></div>
+          </div>
+          <div class="blob"><img class="ico" src="icons/azure.svg" alt="Azure">Azure Blob Storage · archived <b class="arch">0</b><span class="erp">&nbsp;· ERP-ready output</span></div>
+        </div>
+      </div>
       <div class="proj-body">
         <div class="proj-tag-line">Multi-Agent Document Processing</div>
         <div class="proj-title">Airline Invoice Agentic AI Automation</div>
@@ -718,117 +967,114 @@
     layout(); requestAnimationFrame(frame);
   })();
 
-  /* ================= PROJECT CELLS: one animated line per project ================= */
-  document.querySelectorAll('canvas.mini-line').forEach(cv=>{
-    const mode=cv.dataset.mode, card=cv.closest('.proj-card');
-    let ctx,W,H, visible=false, t=0, last=performance.now();
-    const st=(cv.dataset.stations||'').split('|').filter(Boolean);
-    const kids=(cv.dataset.children||'').split('|').filter(Boolean);
-    let packets=[], spawn=0, value=0, verdictIx=0, verdictT=0, hot=new Array(Math.max(st.length,kids.length)).fill(-9), hover=false;
-    const VERDICTS=[['PASS',TEAL],['FAIL',RED],['BLOCKED',AMBER],['REVIEW_REQUIRED',VIOLET]];
-    function size(){({ctx,W,H}=fit(cv));}
-    size(); addEventListener('resize',size);
-    card.addEventListener('mouseenter',()=>hover=true); card.addEventListener('mouseleave',()=>hover=false);
-    new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:.1}).observe(cv);
-
-    // 3D tilt
+  /* ================= PROJECT CELLS: realistic animated app mock-ups ================= */
+  // 3D tilt on cards
+  document.querySelectorAll('.proj-card').forEach(card=>{
     card.addEventListener('mousemove',e=>{ if(reduce||!card.classList.contains('in'))return; const r=card.getBoundingClientRect();
-      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; card.style.transform=`rotateY(${x*6}deg) rotateX(${-y*5}deg) translateY(-4px)`; });
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; card.style.transform=`rotateY(${x*5}deg) rotateX(${-y*4}deg) translateY(-4px)`; });
     card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
+  });
 
-    let endW=0; const setEnd=()=>{ endW = mode==='fanout'?0:(mode==='verdict'?W*.30:W*.24); };
-    setEnd(); addEventListener('resize',setEnd);
-    function stX(i){ const x0=26, x1=W-endW-30; return st.length>1 ? x0+(x1-x0)*i/(st.length-1) : x0; }
+  const sleep = ms => new Promise(r=>setTimeout(r,ms));
+  function widget(sel, run){
+    const el=document.querySelector('.win[data-w="'+sel+'"]'); if(!el) return;
+    const w={el, vis:false, $:q=>el.querySelector(q), $$:q=>[...el.querySelectorAll(q)]};
+    new IntersectionObserver(es=>{w.vis=es[0].isIntersecting;},{threshold:.15}).observe(el);
+    w.nap = async ms => { if(!reduce) await sleep(ms); while(!w.vis && !reduce) await sleep(250); };
+    w.type = async (node,text,ms=26) => { node.textContent=''; if(reduce){node.textContent=text;return;} for(const ch of text){ node.textContent+=ch; await sleep(ms);} };
+    (async()=>{ while(!w.vis) await sleep(250); do { await run(w); } while(!reduce); })();
+  }
+  const badge=(row,cls,txt,spin)=>{ const b=row.querySelector('.badge'); b.className='badge '+cls; b.innerHTML=(spin?'<i class="spin"></i>':'')+txt; };
 
-    function frame(now){
-      requestAnimationFrame(frame);
-      const dt=Math.min(.05,(now-last)/1000); last=now;
-      if(!visible) return;
-      const speed = hover?1.8:1; t+=dt*speed;
-      ctx.clearRect(0,0,W,H);
-      const cy=H*.46;
-
-      if (mode==='fanout'){
-        const sx=W*.2, sy=H*.5, n=kids.length, cx=W*.72;
-        spawn-=dt*speed; if(spawn<=0 && !reduce){ spawn=.55; packets.push({k:Math.floor(Math.random()*n),p:0}); }
-        // feed in
-        ctx.strokeStyle=LINE;ctx.setLineDash([4,4]);ctx.lineDashOffset=-t*30;ctx.beginPath();ctx.moveTo(14,sy);ctx.lineTo(sx-26,sy);ctx.stroke();ctx.setLineDash([]);
-        ctx.fillStyle=DIM;ctx.font='9px '+MONO;ctx.textAlign='left';ctx.fillText('INVOICES',10,sy-10);
-        kids.forEach((name,i)=>{
-          const ky=H*.12+(H*.76)*i/(n-1);
-          ctx.strokeStyle=(t-hot[i])<.5?TEAL:'#1F2A3D';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(sx+24,sy);ctx.bezierCurveTo(sx+90,sy,cx-90,ky,cx-30,ky);ctx.stroke();
-          const on=(t-hot[i])<.6;
-          ctx.fillStyle=on?'rgba(94,234,212,.15)':'#111827';ctx.strokeStyle=on?TEAL:LINE;rrect(ctx,cx-30,ky-8,W-cx+14,16,3);ctx.fill();ctx.stroke();
-          ctx.fillStyle=on?TEAL:DIM;ctx.font='600 9px '+MONO;ctx.textAlign='left';ctx.fillText(name+' AGENT',cx-22,ky+3.5);
-        });
-        packets=packets.filter(pk=>{ pk.p+=dt*speed*1.1; const i=pk.k, ky=H*.12+(H*.76)*i/(n-1);
-          if(pk.p>=1){hot[i]=t;return false;}
-          const u=pk.p, x=Math.pow(1-u,3)*(sx+24)+3*Math.pow(1-u,2)*u*(sx+90)+3*(1-u)*u*u*(cx-90)+u*u*u*(cx-30);
-          const y=Math.pow(1-u,3)*sy+3*Math.pow(1-u,2)*u*sy+3*(1-u)*u*u*ky+u*u*u*ky;
-          ctx.fillStyle=AMBER;ctx.shadowColor=AMBER;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();ctx.shadowBlur=0;return true;});
-        // supervisor
-        const pulse=1+Math.sin(t*3)*.06;
-        ctx.save();ctx.translate(sx,sy);ctx.scale(pulse,pulse);ctx.fillStyle='rgba(94,234,212,.12)';ctx.strokeStyle=TEAL;ctx.lineWidth=1.5;ctx.beginPath();
-        for(let a=0;a<6;a++){ctx.lineTo(Math.cos(a*Math.PI/3)*24,Math.sin(a*Math.PI/3)*24);}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
-        ctx.save();ctx.translate(sx,sy);ctx.rotate(t*.8);ctx.strokeStyle='rgba(94,234,212,.35)';ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,33,0,7);ctx.stroke();ctx.restore();
-        ctx.fillStyle=TEAL;ctx.font='700 8.5px '+MONO;ctx.textAlign='center';ctx.fillText('SUPER',sx,sy-1);ctx.fillText('VISOR',sx,sy+9);
-        return;
-      }
-
-      // line stations
-      const n=st.length;
-      ctx.strokeStyle='#1F2A3D';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(10,cy);ctx.lineTo(W-endW-8,cy);ctx.stroke();
-      ctx.strokeStyle=TEAL_D;ctx.setLineDash([6,8]);ctx.lineDashOffset=-t*40;ctx.beginPath();ctx.moveTo(10,cy);ctx.lineTo(W-endW-8,cy);ctx.stroke();ctx.setLineDash([]);
-      spawn-=dt*speed; if(spawn<=0 && !reduce){ spawn=1.05; packets.push({p:0, stage:0}); }
-      st.forEach((name,i)=>{
-        const x=stX(i), on=(t-hot[i])<.5;
-        ctx.fillStyle=on?'rgba(94,234,212,.14)':'#111827';ctx.strokeStyle=on?TEAL:LINE;ctx.lineWidth=1.3;rrect(ctx,x-15,cy-15,30,30,4);ctx.fill();ctx.stroke();
-        ctx.fillStyle=on?TEAL:'#3A465E';ctx.beginPath();ctx.arc(x,cy,on?5:3.5,0,7);ctx.fill();
-        if(on){ctx.strokeStyle='rgba(94,234,212,'+(0.5-(t-hot[i]))+')';ctx.beginPath();ctx.arc(x,cy,15+(t-hot[i])*40,0,7);ctx.stroke();}
-        ctx.fillStyle=on?TEXT:DIM;ctx.font='600 8.5px '+MONO;ctx.textAlign='center';
-        const words=name.split(' '); words.forEach((w,j)=>ctx.fillText(w,x,cy+29+j*10));
-        ctx.fillStyle='#3A465E';ctx.font='8px '+MONO;ctx.fillText('S'+(i+1),x,cy-21);
-      });
-      const x0=stX(0), xEnd=W-endW-8;
-      packets=packets.filter(pk=>{
-        pk.p+=dt*speed*0.28; const x=x0+(xEnd-x0)*pk.p;
-        for(let i=0;i<n;i++){ if(pk.stage===i && x>=stX(i)){ hot[i]=t; pk.stage=i+1; } }
-        if(pk.p>=1){ onArrive(); return false; }
-        const col = pk.stage>=n ? TEAL : (pk.stage>0?AMBER:DIM);
-        ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=pk.stage?10:0;rrect(ctx,x-5,cy-5,10,10,2);ctx.fill();ctx.shadowBlur=0;
-        return true;
-      });
-
-      // end effector per project
-      const ex=W-endW/2-6;
-      if (mode==='counter'){
-        const target=+cv.dataset.target;
-        if (reduce) value=target;
-        const shown=Math.min(target,Math.round(value));
-        ctx.textAlign='center';ctx.fillStyle=DIM;ctx.font='8.5px '+MONO;ctx.fillText(cv.dataset.label,ex,cy-24);
-        ctx.fillStyle=TEXT;ctx.font='700 26px "Space Grotesk",sans-serif';ctx.fillText(shown.toLocaleString('en-US'),ex,cy+9);
-        const bw=endW-20;ctx.fillStyle='#1F2A3D';ctx.fillRect(ex-bw/2,cy+20,bw,4);ctx.fillStyle=TEAL;ctx.fillRect(ex-bw/2,cy+20,bw*shown/target,4);
-        ctx.fillStyle=DIM;ctx.font='8px '+MONO;ctx.fillText('22 CLIENT UAT RUNS',ex,cy+38);
-        if (value<target) value+= dt*target/5.5; else if ((t%9)<dt*speed) value=0;
-      } else if (mode==='gauge'){
-        const target=+cv.dataset.target; if(reduce) value=target;
-        const r=Math.min(endW*.36,H*.3), a0=Math.PI*.8, a1=Math.PI*2.2, v=Math.min(target,value)/100;
-        ctx.lineWidth=7;ctx.lineCap='round';ctx.strokeStyle='#1F2A3D';ctx.beginPath();ctx.arc(ex,cy+6,r,a0,a1);ctx.stroke();
-        ctx.strokeStyle=TEAL;ctx.shadowColor=TEAL;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(ex,cy+6,r,a0,a0+(a1-a0)*v);ctx.stroke();ctx.shadowBlur=0;ctx.lineCap='butt';
-        ctx.fillStyle=TEXT;ctx.font='700 18px "Space Grotesk",sans-serif';ctx.textAlign='center';ctx.fillText(Math.round(Math.min(target,value))+'%+',ex,cy+12);
-        ctx.fillStyle=DIM;ctx.font='8px '+MONO;ctx.fillText('ACCURACY',ex,cy+r+18);
-        if (value<target) value+=dt*target/3.5; else if ((t%8)<dt*speed) value=0;
-      } else if (mode==='verdict'){
-        verdictT+=dt*speed;
-        const [label,col]=VERDICTS[verdictIx], k=Math.min(1,verdictT/.25), sc= reduce?1:(1.6-.6*ease(k));
-        ctx.save();ctx.translate(ex,cy+2);ctx.rotate(-0.12);ctx.scale(sc,sc);ctx.globalAlpha=Math.min(1,k*1.4);
-        ctx.strokeStyle=col;ctx.lineWidth=2;const tw=Math.min(endW-18, 10+label.length*7.4);rrect(ctx,-tw/2,-15,tw,30,3);ctx.stroke();
-        ctx.fillStyle=col;ctx.font='700 '+(label.length>8?9.5:13)+'px '+MONO;ctx.textAlign='center';ctx.fillText(label,0,4.5);ctx.restore();ctx.globalAlpha=1;
-        ctx.fillStyle=DIM;ctx.font='8px '+MONO;ctx.textAlign='center';ctx.fillText('EVIDENCE-BACKED VERDICT',ex,cy+36);
-      }
+  /* --- 1. QA Scope Intelligence: release -> tests generated -> executed -> repaired -> verified --- */
+  widget('qs', async w=>{
+    const ticket=w.$('.jcard'), steps=w.$$('.step'), rows=w.$$('.trow'), bar=w.$('.bar i'), num=w.$('.num'), shots=w.$$('.shots i'), toast=w.$('.toast'), pill=w.$('.pill');
+    const TOTAL=1818, set=(i,cls,txt)=>{ steps[i].className='step '+cls; steps[i].querySelector('.st').textContent=txt; };
+    const count=n=>{ num.textContent=Math.round(n).toLocaleString('en-US'); bar.style.width=(n/TOTAL*100)+'%'; };
+    // reset
+    ticket.classList.remove('show'); rows.forEach(r=>{r.classList.remove('show','flash'); badge(r,'b-q','QUEUED');}); steps.forEach((s,i)=>set(i,'','IDLE'));
+    shots.forEach(s=>s.classList.remove('show')); toast.classList.remove('show'); count(0); pill.textContent='RUNNING'; pill.style.color=''; pill.style.background='';
+    await w.nap(500);
+    ticket.classList.add('show'); await w.nap(600);
+    set(0,'on','ANALYSING'); await w.nap(1100); set(0,'done','DONE ✓');
+    set(1,'on','GENERATING');
+    for(const r of rows){ r.classList.add('show'); await w.nap(230); }
+    await w.nap(350); set(1,'done','DONE ✓');
+    set(2,'on','EXECUTING');
+    for(let i=0;i<rows.length;i++){
+      const r=rows[i]; r.classList.add('flash'); badge(r,'b-r','RUNNING',true);
+      if(i===1) set(3,'on','QUERYING');
+      await w.nap(780);
+      if(i===1) set(3,'done','DONE ✓');
+      if(i===3){ badge(r,'b-f','FAIL'); await w.nap(500); toast.classList.add('show'); badge(r,'b-x','REPAIRING',true); await w.nap(1500);
+        badge(r,'b-r','RERUN',true); await w.nap(800); toast.classList.remove('show'); }
+      badge(r,'b-p','PASS ✓'); r.classList.remove('flash'); shots[i].classList.add('show'); count(TOTAL*(i+1)/rows.length*0.97);
     }
-    function onArrive(){ if(mode==='verdict'){ verdictIx=(verdictIx+1)%VERDICTS.length; verdictT=0; } }
-    requestAnimationFrame(frame);
+    set(2,'done','DONE ✓'); count(TOTAL); pill.textContent='VERIFIED';
+    await w.nap(3200);
+  });
+
+  /* --- 2. Agentic QA Validation: ticket -> classify -> PR evidence -> validators -> verdict --- */
+  const SCEN=[
+    {tt:'Rule Mapping update', type:'RULE_MAPPING', res:['ok','ok','ok','ok'], v:'PASS', col:'#3ddc84'},
+    {tt:'Document Mapping update', type:'DOCUMENT_MAPPING', res:['ok','bad','ok','ok'], v:'FAIL', col:'#F07178'},
+    {tt:'Rule Mapping update', type:'RULE_MAPPING', res:['ok','ok','blk','blk'], v:'BLOCKED', col:'#F4A261'},
+    {tt:'Document Mapping update', type:'DOCUMENT_MAPPING', res:['ok','ok','ok','warn'], v:'REVIEW_REQUIRED', col:'#A78BFA'}];
+  const MARK={ok:'✓',bad:'✕',warn:'!',blk:'–'};
+  let scen=0;
+  widget('va', async w=>{
+    const sc=SCEN[scen++%SCEN.length], ticket=w.$('.jcard'), ctype=w.$('.ctype'), pr=w.$('.pr'), lines=w.$$('.diff div'), chks=w.$$('.chk'), stamp=w.$('.stamp');
+    ticket.classList.remove('show'); pr.classList.remove('show'); lines.forEach(l=>l.classList.remove('show')); ctype.textContent='';
+    chks.forEach(c=>{c.className='chk'; c.querySelector('.m').textContent='';}); stamp.classList.remove('show');
+    await w.nap(450);
+    w.$('.tt').textContent=sc.tt; ticket.classList.add('show'); await w.nap(500);
+    await w.type(ctype, sc.type); await w.nap(300);
+    pr.classList.add('show'); for(const l of lines){ l.classList.add('show'); await w.nap(170); }
+    for(let i=0;i<chks.length;i++){ chks[i].className='chk run'; await w.nap(620); chks[i].className='chk '+sc.res[i]; chks[i].querySelector('.m').textContent=MARK[sc.res[i]]; }
+    await w.nap(250);
+    stamp.textContent=sc.v; stamp.style.color=sc.col; stamp.style.borderColor=sc.col; stamp.style.fontSize=sc.v.length>8?'11px':'15px'; stamp.classList.add('show');
+    await w.nap(2400);
+  });
+
+  /* --- 3. Accounts Payable: email -> OCR scan -> GPT-4o fields -> 3-way match -> ERP --- */
+  widget('ap', async w=>{
+    const slot=w.$('.mail.slot'), paper=w.$('.paper'), laser=w.$('.laser'), hls=w.$$('.hl'), flds=w.$$('.fld'), chips=w.$$('.mchip'), links=w.$$('.mlink'), toast=w.$('.toast');
+    slot.style.display='none'; slot.classList.remove('new','enter'); paper.classList.remove('show'); laser.classList.remove('run'); hls.forEach(h=>h.classList.remove('on'));
+    flds.forEach(f=>{f.querySelector('.v').textContent=''; f.querySelector('.c').classList.remove('show');}); chips.forEach(c=>c.classList.remove('ok')); links.forEach(l=>l.classList.remove('ok')); toast.classList.remove('show');
+    await w.nap(600);
+    slot.style.display=''; slot.classList.add('new','enter'); await w.nap(900);
+    paper.classList.add('show'); await w.nap(400);
+    void laser.offsetWidth; laser.classList.add('run'); await w.nap(1650); laser.classList.remove('run');
+    for(let i=0;i<flds.length;i++){
+      const h=hls.find(x=>x.dataset.h==i); if(h) h.classList.add('on');
+      await w.type(flds[i].querySelector('.v'), flds[i].querySelector('.v').dataset.t, 34);
+      flds[i].querySelector('.c').classList.add('show'); await w.nap(200);
+    }
+    await w.nap(250);
+    for(let i=0;i<chips.length;i++){ chips[i].classList.add('ok'); await w.nap(320); if(links[i]) links[i].classList.add('ok'); }
+    await w.nap(300); toast.classList.add('show');
+    await w.nap(2800);
+  });
+
+  /* --- 4. Airline invoices: supervisor routes each invoice to its category agent --- */
+  widget('al', async w=>{
+    const body=w.$('.win-body'), src=w.$('.doc.src')||w.$('.sup'), sup=w.$('.sup'), hex=w.$('.hex'), ags=w.$$('.ag'), arch=w.$('.arch');
+    ags.forEach(a=>a.querySelector('.cnt').textContent='0'); arch.textContent='0';
+    const order=[2,0,4,1,3,5,0,2,5,4,1,3]; let total=0;
+    const pos=(node)=>{ const b=body.getBoundingClientRect(), r=node.getBoundingClientRect(); return {x:r.left-b.left+r.width/2-22, y:r.top-b.top+r.height/2-28}; };
+    for(const k of order){
+      const ag=ags[k], col=ag.dataset.col, cat=ag.dataset.cat;
+      const srcNode = (src.offsetParent!==null) ? src : sup;
+      const f=document.createElement('div'); f.className='doc flyer'; f.innerHTML='<i></i><i></i><span class="tag" style="background:'+col+'">'+cat+'</span>';
+      const p0=pos(srcNode); f.style.left=p0.x+'px'; f.style.top=p0.y+'px'; body.appendChild(f);
+      await w.nap(60);
+      const p1=pos(hex); f.style.transform=`translate(${p1.x-p0.x}px,${p1.y-p0.y}px) scale(.8)`; await w.nap(720);
+      sup.classList.add('pulse'); await w.nap(330); sup.classList.remove('pulse');
+      const p2=pos(ag); f.style.transform=`translate(${p2.x-p0.x}px,${p2.y-p0.y}px) scale(.35)`; await w.nap(640);
+      f.style.opacity='0'; ag.classList.add('hit'); const c=ag.querySelector('.cnt'); c.textContent=(+c.textContent+1); arch.textContent=(++total);
+      await w.nap(420); ag.classList.remove('hit'); f.remove();
+    }
+    await w.nap(2200);
   });
 })();
 </script>
