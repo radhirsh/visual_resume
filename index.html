@@ -74,7 +74,7 @@
   .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px;opacity:0;animation:fadeUp .8s ease forwards .2s;}
   .eyebrow::before{content:'';width:26px;height:1px;background:var(--teal);}
   .line-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);border:1px solid var(--amber-dim);padding:5px 10px;margin-bottom:18px;letter-spacing:.08em;opacity:0;animation:fadeUp .8s ease forwards .1s;background:rgba(244,162,97,.06);}
-  h1.hero-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6.2vw,80px);line-height:.98;letter-spacing:-.02em;margin-bottom:26px;min-height:2.94em;opacity:0;animation:fadeUp .8s ease forwards .35s;}
+  h1.hero-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6.2vw,80px);line-height:.98;letter-spacing:-.02em;margin-bottom:26px;min-height:1.96em;opacity:0;animation:fadeUp .8s ease forwards .35s;}
   h1 .accent{color:var(--teal);}
   h1 .type{border-right:3px solid var(--teal);padding-right:4px;animation:caret 1s step-end infinite;}
   @keyframes caret{50%{border-color:transparent}}
@@ -457,14 +457,14 @@
         <span class="tl-date">JUN 2026 — PRESENT</span>
       </div>
       <ul class="tl-list">
-        <li>Lead development of <b>QA Scope Intelligence</b>, a multi-agent UAT validation platform in production that automates release-impact analysis of client customizations, AI test generation, live UAT execution, autonomous issue resolution, and evidence-based verification — covering <b>22 client UAT runs and 1,818 test cases</b>.</li>
-        <li>Orchestrated specialized <b>LangGraph agents</b> for release intelligence, test generation, independent QA verification, developer root-cause investigation, and safe automated test repair — guarded by human approval gates and regression protection.</li>
-        <li>Built an <b>Agentic QA Validation Platform</b> that independently verifies AI-generated Rule Mapping and Document Mapping artifacts using Jira, Azure DevOps PR evidence, deterministic validators, and specialist QA agents.</li>
-        <li>Improved reliability of <b>Azure DevOps regression pipelines</b> for an enterprise ERP product with preflight checks, failure classification separating environment issues from real defects, and targeted retries.</li>
-        <li>Automated client-customization regression across SQL, XML, labels, and interface scripts with <b>Playwright, Windows desktop automation (WinRM, OCR), and SQL Server</b> validation — including 271 customization tests for one client upgrade.</li>
-        <li>Built <b>AI Agent Studio and Tool Studio</b> for configuring agents, models, prompts, and tools, with Langfuse tracing, CI/CD security gates, and HTML/JSON evidence reports.</li>
+        <li>Architected and lead <b>QA Scope Intelligence</b>, a production <b>LangGraph multi-agent platform</b>: release-intelligence, generator, executor, verifier, and developer agents coordinate through shared graph state, tool calling, and human-in-the-loop approval gates, across <b>22 client runs and 1,818 agent-executed test cases</b>.</li>
+        <li>Engineered a <b>self-healing agent loop</b>: a developer agent performs LLM-driven root-cause analysis, repair, and reruns, then hands off to an <b>independent verifier agent</b>, so no agent grades its own fix.</li>
+        <li>Built an <b>LLM output evaluation platform</b> for AI-generated mapping artifacts: an LLM classifier routes each ticket, tool-calling agents gather evidence from the Jira and Azure DevOps APIs, and <b>deterministic guardrails plus specialist LLM evaluator agents</b> return structured PASS / FAIL / BLOCKED / REVIEW_REQUIRED verdicts that block unsupported or hallucinated claims.</li>
+        <li><b>Grounded agent actions in real systems</b> through tool integrations (Playwright browser agents, Windows desktop control via WinRM and OCR, and SQL Server checks), so every agent decision carries captured evidence; this included 271 agent-run customization cases for one client upgrade.</li>
+        <li>Instrumented <b>agent observability and evaluation</b>: Langfuse traces on every agent run, negative-scenario testing, result-integrity checks, and RBAC-governed publishing, with automated failure classification in Azure DevOps pipelines separating environment faults from genuine defects.</li>
+        <li>Built <b>AI Agent Studio and Tool Studio</b> for configuring agents (model, prompts, endpoints, tool bindings), with execution tracking, CI/CD security gates, and Docker-packaged deployment.</li>
       </ul>
-      <div class="tl-tags"><span class="tag">LangGraph</span><span class="tag">Playwright</span><span class="tag">Azure DevOps</span><span class="tag">SQL Server</span><span class="tag">Docker</span><span class="tag">Langfuse</span></div>
+      <div class="tl-tags"><span class="tag">LangGraph</span><span class="tag">Multi-Agent</span><span class="tag">Tool Calling</span><span class="tag">LLM Evals</span><span class="tag">Guardrails</span><span class="tag">Langfuse</span><span class="tag">Playwright</span><span class="tag">Azure DevOps</span></div>
     </div>
 
     <div class="tl-item reveal">
@@ -797,6 +797,18 @@
     if (el.classList.contains('skill-cell')) el.querySelectorAll('.chip').forEach((c,j)=>c.style.animationDelay=(j*0.05)+'s');
     io.observe(el);
   });
+
+  /* ---------- fit headline so the longest typed phrase never runs into the panels ---------- */
+  function fitTitle(){
+    const h=document.querySelector('h1.hero-title'); if(!h) return;
+    h.style.fontSize='';
+    const m=document.createElement('span'); m.textContent='on a human-in-the-loop.';
+    m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';
+    h.appendChild(m); const need=m.getBoundingClientRect().width; m.remove();
+    const room=h.parentElement.clientWidth;
+    if (need>room){ const fs=parseFloat(getComputedStyle(h).fontSize); h.style.fontSize=Math.floor(fs*room/need*0.98)+'px'; }
+  }
+  fitTitle(); addEventListener('resize',fitTitle); document.fonts && document.fonts.ready.then(()=>{fitTitle(); dispatchEvent(new Event('resize'));});
 
   /* ---------- typed headline ---------- */
   const words = ['production line.','supervisor graph.','test bench.','human-in-the-loop.'];
