@@ -144,7 +144,7 @@
   .stat .num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--text);}
   .stat .label{font-size:11px;color:var(--text-faint);font-family:'JetBrains Mono',monospace;
     text-transform:uppercase;letter-spacing:.06em;margin-top:4px;}
-  @media (max-width:760px){ .hero-stats{position:static;margin-top:50px;justify-content:flex-start;gap:32px;} }
+  @media (max-width:760px){ .hero-stats{position:static;margin-top:50px;justify-content:flex-start;gap:28px 32px;flex-wrap:wrap;} }
 
   .scroll-hint{
     position:absolute;bottom:24px;left:5vw;z-index:3;
@@ -286,15 +286,16 @@
 <section class="hero">
   <canvas id="agent-canvas"></canvas>
   <div class="hero-inner">
-    <div class="eyebrow">AI Engineer · Hyderabad, India</div>
+    <div class="eyebrow">Senior AI Automation Engineer · ProductSquads · Hyderabad, India</div>
     <h1 class="hero-title">Architecting <span class="accent">agentic</span><br>systems that ship.</h1>
-    <p class="hero-sub">I design and deploy <b>production-grade multi-agent AI platforms</b> — supervisor–child orchestration, event-driven pipelines, and human-in-the-loop governance — running live inside enterprise finance and defense environments.</p>
+    <p class="hero-sub">I design and deploy <b>production-grade multi-agent AI platforms</b> — supervisor–child orchestration, event-driven pipelines, and human-in-the-loop governance — running live inside enterprise finance, defense, and software-release QA environments.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="#projects">View the work</a>
       <a class="btn-ghost" href="#contact">Contact</a>
     </div>
   </div>
   <div class="hero-stats">
+    <div class="stat"><div class="num">1,818</div><div class="label">UAT Tests Run by Agents</div></div>
     <div class="stat"><div class="num">21</div><div class="label">Agents Orchestrated</div></div>
     <div class="stat"><div class="num">92%+</div><div class="label">Extraction Accuracy</div></div>
     <div class="stat"><div class="num">70%</div><div class="label">Manual Effort Cut</div></div>
@@ -309,7 +310,7 @@
     <div class="section-line"></div>
   </div>
   <div class="summary-grid reveal">
-    <p class="summary-text">AI Engineer with <b>~3 years of end-to-end ownership</b> architecting and shipping production-grade Agentic AI systems, multi-agent orchestration platforms, and enterprise GenAI automation. Designed and deployed <b>LangGraph-based supervisor–child agent frameworks</b>, event-driven AI pipelines, and intelligent document processing systems used in live enterprise finance and defense environments. Proven track record translating complex business workflows into reliable, observable AI systems — from architecture decisions and agent design through production deployment and continuous optimization. Core expertise spans <b>LLM evaluation, RAG pipelines, Azure AI services, human-in-the-loop governance, AI observability</b>, and ERP-integrated workflow intelligence. Equally comfortable operating as a hands-on engineer and as the technical owner driving architecture from zero to production.</p>
+    <p class="summary-text">Senior AI Automation Engineer with <b>~3 years of end-to-end ownership</b> architecting and shipping production-grade Agentic AI systems, multi-agent orchestration platforms, and enterprise GenAI automation. Designed and deployed <b>LangGraph-based supervisor–child agent frameworks</b>, event-driven AI pipelines, intelligent document processing systems, and <b>agentic QA/UAT validation platforms</b> used in live enterprise finance, defense, and software-release environments. Proven track record translating complex business workflows into reliable, observable AI systems — from architecture decisions and agent design through production deployment and continuous optimization. Core expertise spans <b>LLM evaluation, RAG pipelines, Azure AI services, human-in-the-loop governance, AI observability</b>, and ERP-integrated workflow intelligence. Equally comfortable operating as a hands-on engineer and as the technical owner driving architecture from zero to production.</p>
     <div class="summary-side">
       <div class="info-row"><span class="k">Email</span><span class="v"><a href="mailto:sridharsukumar2001@gmail.com">sridharsukumar2001@gmail.com</a></span></div>
       <div class="info-row"><span class="k">Phone</span><span class="v">+91 63797 24824</span></div>
@@ -327,6 +328,24 @@
     <div class="section-line"></div>
   </div>
   <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-head">
+        <span class="tl-role">Senior AI Automation Engineer</span>
+        <span class="tl-company">ProductSquads</span>
+        <span class="tl-date">JUN 2026 — PRESENT</span>
+      </div>
+      <ul class="tl-list">
+        <li>Lead development of <b>QA Scope Intelligence</b>, a multi-agent UAT validation platform in production that automates release-impact analysis of client customizations, AI test generation, live UAT execution, autonomous issue resolution, and evidence-based verification — covering <b>22 client UAT runs and 1,818 test cases</b>.</li>
+        <li>Orchestrated specialized <b>LangGraph agents</b> for release intelligence, test generation, independent QA verification, developer root-cause investigation, and safe automated test repair — guarded by human approval gates and regression protection.</li>
+        <li>Built an <b>Agentic QA Validation Platform</b> that independently verifies AI-generated Rule Mapping and Document Mapping artifacts using Jira, Azure DevOps PR evidence, deterministic validators, and specialist QA agents.</li>
+        <li>Improved reliability of <b>Azure DevOps regression pipelines</b> for an enterprise ERP product with preflight checks, failure classification separating environment issues from real defects, and targeted retries.</li>
+        <li>Automated client-customization regression across SQL, XML, labels, and interface scripts with <b>Playwright, Windows desktop automation (WinRM, OCR), and SQL Server</b> validation — including 271 customization tests for one client upgrade.</li>
+        <li>Built <b>AI Agent Studio and Tool Studio</b> for configuring agents, models, prompts, and tools, with Langfuse tracing, CI/CD security gates, and HTML/JSON evidence reports.</li>
+      </ul>
+      <div class="tl-tags"><span class="tag">LangGraph</span><span class="tag">Playwright</span><span class="tag">Azure DevOps</span><span class="tag">SQL Server</span><span class="tag">Docker</span><span class="tag">Langfuse</span></div>
+    </div>
 
     <div class="tl-item reveal">
       <div class="tl-dot"></div>
@@ -385,6 +404,26 @@
     <div class="section-line"></div>
   </div>
   <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-tag-line">ProductSquads · Autonomous UAT Validation</div>
+      <div class="proj-title">QA Scope Intelligence</div>
+      <div class="proj-stack">Python · Django · LangGraph · Playwright · SQL Server · Azure DevOps · Docker · Jira · Zephyr · Langfuse</div>
+      <ul class="proj-desc">
+        <li>Multi-agent platform that analyses release changes against client customizations, generates targeted UAT tests, runs them live across browser and Windows desktop, and verifies results with independent QA agents — <b>22 client UAT runs, 1,818 test cases</b>.</li>
+        <li>Integrates Jira, Confluence, Zephyr, SQL Server, and desktop automation into one evidence-driven workflow, with screenshot and SQL evidence for every test.</li>
+        <li>Developer-agent loop for root-cause investigation, safe test repair, reruns, and re-verification, controlled by <b>human approval gates and RBAC</b>.</li>
+      </ul>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-tag-line">ProductSquads · AI Output Verification</div>
+      <div class="proj-title">Agentic QA Validation Platform</div>
+      <div class="proj-stack">Python · Django · LangGraph · LLMs · Jira REST API · Azure DevOps API · Langfuse</div>
+      <ul class="proj-desc">
+        <li>Independent validation layer for AI-generated Rule Mapping and Document Mapping artifacts: classifies Jira tickets, collects PR evidence, runs deterministic checks, and routes work to specialist QA agents.</li>
+        <li>Evidence-based <b>PASS / FAIL / BLOCKED / REVIEW_REQUIRED</b> decisions, so no release-readiness claim is made without traceable evidence.</li>
+        <li>Used on live tickets, where it surfaced defects for engineering follow-up.</li>
+      </ul>
+    </div>
     <div class="proj-card reveal">
       <div class="proj-tag-line">Enterprise Finance Automation</div>
       <div class="proj-title">Accounts Payable Agentic AI Platform</div>
@@ -446,6 +485,24 @@
       </div>
     </div>
     <div class="skill-cell">
+      <div class="skill-cat">QA & Test Automation</div>
+      <div class="skill-chips">
+        <span class="chip">Playwright</span><span class="chip">Windows UI Automation</span><span class="chip">WinRM</span><span class="chip">Zephyr</span><span class="chip">UAT Validation</span><span class="chip">Regression Automation</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">DevOps & Tools</div>
+      <div class="skill-chips">
+        <span class="chip">Azure DevOps</span><span class="chip">Azure Pipelines</span><span class="chip">Docker</span><span class="chip">SAST / Dependency Scanning</span><span class="chip">Git / GitHub</span><span class="chip">Jira / Confluence</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">Languages & Data</div>
+      <div class="skill-chips">
+        <span class="chip">Python</span><span class="chip">SQL Server</span><span class="chip">PowerShell</span><span class="chip">MySQL</span><span class="chip">OpenCV</span>
+      </div>
+    </div>
+    <div class="skill-cell">
       <div class="skill-cat">Enterprise & Cloud</div>
       <div class="skill-chips">
         <span class="chip">Event-Driven Arch.</span><span class="chip">Celery / Redis</span><span class="chip">Azure Functions</span><span class="chip">GCP</span><span class="chip">FastAPI</span><span class="chip">Django</span>
@@ -483,6 +540,7 @@
     <div class="reveal">
       <div class="subhead">Certifications</div>
       <ul class="cert-list">
+        <li>Azure AI Apps and Agents Developer Associate — Microsoft</li>
         <li>LangChain & Vector Databases in Production — Intel Disruptor Initiative</li>
         <li>Multi-Agent AI Systems — CrewAI Certification</li>
         <li>ChatGPT for Business — OpenAI</li>
