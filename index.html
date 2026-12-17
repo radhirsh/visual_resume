@@ -880,13 +880,19 @@
 
     function layout(){
       ({ctx,W,H}=fit(cv)); wide=W>980;
-      if (wide) R={x:W*.5,y:H*.12,w:W*.46,h:H*.68};
+      if (wide){
+        const hr=hero.getBoundingClientRect(), tx=hero.querySelector('.hero-inner').getBoundingClientRect(), sb=hero.querySelector('.hero-stats').getBoundingClientRect();
+        const left=Math.max(tx.right-hr.left+56, W*.5), right=W-W*.05, top=Math.max(96, H*.11), bot=sb.top-hr.top-34;
+        let w=right-left, h=bot-top; if (w>h*1.3) w=h*1.3; if (h>w*.95) h=w*.95;
+        R={x:right-w, y:top+(bot-top-h)/2, w, h};
+        if (R.w<430) wide=false;   // small laptops: compact panel style, same placement
+      }
       else { const hr=hero.getBoundingClientRect(), a=hero.querySelector('.hero-actions').getBoundingClientRect(), b=hero.querySelector('.hero-stats').getBoundingClientRect();
         const top=a.bottom-hr.top+26, bot=b.top-hr.top-22; R={x:W*.04,y:top,w:W*.92,h:Math.max(220,bot-top)}; }
-      const sh=wide?66:42, gap=wide?44:22, pw=(R.w-gap)/2, ph=(R.h-sh-gap-14)/2;
+      const sh=wide?Math.min(66,R.h*.15):42, gap=wide?Math.min(44,R.w*.07):22, pw=(R.w-gap)/2, ph=(R.h-sh-gap-14)/2;
       const pos=[[0,0],[1,0],[1,1],[0,1]];                       // clockwise flow
       P=pos.map(([cx,cy],i)=>Object.assign({x:R.x+cx*(pw+gap),y:R.y+cy*(ph+gap),w:pw,h:ph,i},ST[i]));
-      core={x:R.x+R.w/2,y:R.y+ph+gap/2,r:wide?19:10};
+      core={x:R.x+R.w/2,y:R.y+ph+gap/2,r:wide?Math.min(19,gap*.42):10};
       strip={x:R.x,y:R.y+2*ph+gap+14,w:R.w,h:sh};
     }
     const prog=i=> stage>i ? 1 : (stage===i ? clamp(st/ST[i].d) : 0);
@@ -1003,7 +1009,7 @@
         ctx.fillStyle=rgba(p.c,act?.16:.07);ctx.beginPath();ctx.moveTo(p.x+6,p.y);ctx.lineTo(p.x+p.w-6,p.y);ctx.arcTo(p.x+p.w,p.y,p.x+p.w,p.y+6,6);ctx.lineTo(p.x+p.w,p.y+hb);ctx.lineTo(p.x,p.y+hb);ctx.lineTo(p.x,p.y+6);ctx.arcTo(p.x,p.y,p.x+6,p.y,6);ctx.fill();
         ctx.fillStyle=act?p.c:(pr>=1?p.c:'#3a465e');ctx.beginPath();ctx.arc(p.x+10,p.y+hb/2,act?3+Math.sin(now*8)*.8:2.6,0,7);ctx.fill();
         ctx.textAlign='left';ctx.fillStyle=TEXT;ctx.font='700 '+(wide?10:8)+'px '+MONO;ctx.fillText('0'+(i+1)+' '+p.k,p.x+19,p.y+hb/2+3.5);
-        if(wide){ctx.fillStyle=DIM;ctx.font='8.5px '+MONO;ctx.fillText(p.sub,p.x+19+ctx.measureText('00 '+p.k+'  ').width+14,p.y+hb/2+3.5);}
+        if(wide&&p.w>230){ctx.fillStyle=DIM;ctx.font='8.5px '+MONO;ctx.fillText(p.sub,p.x+19+ctx.measureText('00 '+p.k+'  ').width+14,p.y+hb/2+3.5);}
         ctx.textAlign='right';ctx.font='700 '+(wide?8.5:7)+'px '+MONO;ctx.fillStyle=act?p.c:(pr>=1?GREEN:'#4b5670');ctx.fillText(act?'RUNNING':(pr>=1?'DONE ✓':'IDLE'),p.x+p.w-9,p.y+hb/2+3);
         const pad=wide?12:7, a={x:p.x+pad,y:p.y+hb+pad,w:p.w-pad*2,h:p.h-hb-pad*2};
         ctx.save();ctx.beginPath();ctx.rect(p.x+1,p.y+hb,p.w-2,p.h-hb-1);ctx.clip();GA=(act||pr>=1)?1:.55;ctx.globalAlpha=GA;DRAW[i](a,pr,now,act);ctx.restore();GA=1;ctx.globalAlpha=1;
