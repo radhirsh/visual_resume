@@ -371,6 +371,42 @@
   @keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 
 
+
+  /* ===== SAATHI CARD ===== */
+  .proj-link{display:inline-block;margin-top:14px;font:600 12px "JetBrains Mono",monospace;color:var(--teal);border:1px solid var(--teal-dim);padding:7px 12px;text-decoration:none;transition:.2s}
+  .proj-link:hover{background:rgba(94,234,212,.1)}
+  .proj-card.wide{grid-column:1/-1}
+  .w-sa{grid-template-columns:1fr 150px 1fr;height:280px}
+  .sa-col{border:1px solid #222c42;border-radius:8px;background:#0c1320;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+  .sa-col.t{border-top:3px solid #F4A261}.sa-col.s{border-top:3px solid #2dd4bf}
+  .sa-h{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#8b97ad;border-bottom:1px solid #1b2436}
+  .sa-col.t .sa-h b{color:#F4A261}.sa-col.s .sa-h b{color:#2dd4bf}
+  .sa-lang{font:600 12px 'Nirmala UI','Noto Sans',sans-serif;padding:2px 9px;border-radius:20px;color:#0b1220;transition:background .3s}
+  .sa-col.t .sa-lang{background:#F4A261}.sa-col.s .sa-lang{background:#2dd4bf}
+  .sa-tip{margin:6px 8px 0;padding:5px 8px;border-radius:6px;background:rgba(244,162,97,.12);border:1px solid rgba(244,162,97,.35);font:11.5px/1.4 'Nirmala UI','Inter',sans-serif;color:#f6c89c;opacity:0;transform:translateY(-4px);transition:.4s}
+  .sa-tip.show{opacity:1;transform:none}
+  .sa-tip b{font:700 9.5px 'JetBrains Mono',monospace;color:#F4A261;margin-right:6px;letter-spacing:.06em}
+  .sa-feed{flex:1;padding:8px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end;overflow:hidden}
+  .sa-b{max-width:92%;padding:7px 10px;border-radius:10px;font:13px/1.5 'Nirmala UI','Noto Sans',sans-serif;color:#e6ecf5;opacity:0;transform:translateY(6px);transition:.35s}
+  .sa-b.show{opacity:1;transform:none}
+  .sa-b.mine{align-self:flex-end;background:#1d2738;border-bottom-right-radius:3px}
+  .sa-b.theirs{align-self:flex-start;border-bottom-left-radius:3px}
+  .sa-col.t .sa-b.theirs{background:rgba(244,162,97,.16)}.sa-col.s .sa-b.theirs{background:rgba(45,212,191,.14)}
+  .sa-b .m{display:block;font:9.5px 'JetBrains Mono',monospace;color:#7d8aa3;margin-top:3px}
+  .sa-b.typing::after{content:'▍';color:#7d8aa3;animation:blink 1s steps(1) infinite}
+  .sa-mid{display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative}
+  .sa-ag{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #26324c;border-radius:8px;background:#0f1626;font:600 10.5px 'Inter',sans-serif;color:#8b97ad;transition:.3s}
+  .sa-ag svg{width:15px;height:15px;flex:none}
+  .sa-ag.on{color:#fff;border-color:var(--c);box-shadow:0 0 14px -2px var(--c);background:color-mix(in srgb,var(--c) 14%,#0f1626)}
+  .sa-ag.ok{color:var(--c);border-color:color-mix(in srgb,var(--c) 50%,#26324c)}
+  .sa-flow{position:absolute;left:-14px;right:-14px;top:50%;height:2px;pointer-events:none}
+  .sa-flow i{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--fc,#F4A261);opacity:0}
+  .sa-flow i.go-r{animation:saR .9s ease-in-out}.sa-flow i.go-l{animation:saL .9s ease-in-out}
+  @keyframes saR{0%{left:0;opacity:1}100%{left:100%;opacity:0}}
+  @keyframes saL{0%{left:100%;opacity:1}100%{left:0;opacity:0}}
+  .sa-ver{font:600 10px 'JetBrains Mono',monospace;color:#3ddc84;text-align:center;min-height:14px;opacity:0;transition:.3s}
+  .sa-ver.show{opacity:1}
+  @container (max-width:560px){.w-sa{grid-template-columns:1fr;grid-template-rows:1fr auto 1fr;height:470px}.sa-mid{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}.sa-flow,.sa-ver{display:none}.sa-ag{padding:5px 7px}}
   /* ===== PRODUCTION LOG ANIMATION ===== */
   .tl-fill{position:absolute;left:9px;top:6px;width:2px;height:0;background:linear-gradient(var(--teal),#7c9cff 60%,#b18cff);box-shadow:0 0 10px rgba(94,234,212,.6);z-index:1;transition:height .12s linear;}
   .tl-fill::after{content:'';position:absolute;left:-5px;bottom:-6px;width:12px;height:12px;border-radius:50%;background:#e9fffb;box-shadow:0 0 0 4px rgba(94,234,212,.25),0 0 22px 6px rgba(94,234,212,.7);}
@@ -731,6 +767,36 @@
           <li>A <b>Supervisor Agent</b> orchestrating <b>specialized Child Agents</b> (Bus, Car, Hotel, Insurance, Visa, Misc.) with category-aware field mapping and exception handling.</li>
           <li>Scalable document lifecycle management with downstream field normalization for ERP posting readiness.</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="proj-card wide">
+      <div class="cell-head"><span class="id">CELL C1 · OPEN SOURCE</span><span class="st"><span class="led"></span>RUNS LOCALLY</span></div>
+      <div class="win" data-w="sa" role="img" aria-label="Animated mock-up of Saathi translating a Tamil traveller's question into Telugu for station staff and back">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><img src="icons/python.svg" alt=""><span class="ttl">Saathi · station help desk · Tamil ⇄ Telugu ⇄ Hindi</span><span class="pill">LISTENING</span></div>
+        <div class="win-body w-sa">
+          <div class="sa-col t"><div class="sa-h"><b>TRAVELLER</b><span class="sa-lang">தமிழ்</span></div><div class="sa-feed"></div></div>
+          <div class="sa-mid">
+            <div class="sa-flow"><i></i></div>
+            <div class="sa-ag" style="--c:#F4A261" data-a="tr"><svg viewBox="0 0 24 24" fill="none" stroke="#F4A261" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-2 6-6 8M13 21l4-9 4 9M14.5 18h5"/></svg>Translator</div>
+            <div class="sa-ag" style="--c:#c084fc" data-a="tone"><svg viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>Tone coach</div>
+            <div class="sa-ag" style="--c:#60a5fa" data-a="tools"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 9h4M7 12h7"/></svg>Station tools</div>
+            <div class="sa-ag" style="--c:#3ddc84" data-a="ver"><svg viewBox="0 0 24 24" fill="none" stroke="#3ddc84" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Verifier</div>
+            <div class="sa-ver"></div>
+          </div>
+          <div class="sa-col s"><div class="sa-h"><b>STAFF</b><span class="sa-lang">తెలుగు</span></div><div class="sa-tip"></div><div class="sa-feed"></div></div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag-line">Multilingual Voice AI · Multi-Agent · Runs Locally</div>
+        <div class="proj-title">Saathi: Multilingual Railway Help Desk</div>
+        <div class="proj-stack">Python · FastAPI · Gemma 4 · Ollama · Web Speech API · 12 Indian languages</div>
+        <ul class="proj-desc">
+          <li>Built after a real moment at a station: I asked in Tamil, the counter staff spoke Telugu, and neither of us could get through. Saathi lets <b>each person speak their own language</b> and hear the other, spoken aloud.</li>
+          <li><b>Translator agent</b> keeps train numbers, platforms and times as digits so they are never mistranslated; a <b>tone coach</b> spots anxious or upset travellers and gives staff a calming tip in their own language.</li>
+          <li>Station questions are answered only from looked-up facts, and a <b>verifier</b> checks every number (even in Devanagari or Tamil digits); ungrounded answers are rewritten or <b>handed to a human</b>. 14 automated tests.</li>
+        </ul>
+        <a class="proj-link" href="https://github.com/radhirsh/saathi" target="_blank" rel="noopener">View code on GitHub ↗</a>
       </div>
     </div>
 
@@ -1164,6 +1230,48 @@
     (async()=>{ while(!w.vis) await sleep(250); do { await run(w); } while(!reduce); })();
   }
   const badge=(row,cls,txt,spin)=>{ const b=row.querySelector('.badge'); b.className='badge '+cls; b.innerHTML=(spin?'<i class="spin"></i>':'')+txt; };
+
+
+  /* --- 5. Saathi: Tamil -> Telugu, Telugu -> Tamil, then a Hindi question answered and verified --- */
+  widget('sa', async w=>{
+    const feeds=w.$$('.sa-feed'), langs=w.$$('.sa-lang'), tip=w.$('.sa-tip'), ver=w.$('.sa-ver'), pill=w.$('.pill'), dot=w.$('.sa-flow i');
+    const ag=k=>w.$('.sa-ag[data-a="'+k+'"]'), all=w.$$('.sa-ag');
+    const on=k=>{all.forEach(a=>a.classList.remove('on')); if(k) ag(k).classList.add('on');}, ok=k=>{ag(k).classList.remove('on'); ag(k).classList.add('ok');};
+    const fly=(dir,col)=>{ dot.className=''; dot.style.setProperty('--fc',col); void dot.offsetWidth; dot.className=dir; };
+    const say=async(side,cls,text,meta,typed)=>{ const b=document.createElement('div'); b.className='sa-b '+cls; const t=document.createElement('span'); b.appendChild(t);
+      feeds[side].appendChild(b); while(feeds[side].children.length>3) feeds[side].firstChild.remove(); await sleep(30); b.classList.add('show');
+      if(typed && !reduce){ b.classList.add('typing'); const words=text.split(' '); for(let i=0;i<words.length;i++){ t.textContent=words.slice(0,i+1).join(' '); await sleep(110);} b.classList.remove('typing'); } else t.textContent=text;
+      if(meta){ const m=document.createElement('span'); m.className='m'; m.textContent=meta; b.appendChild(m);} };
+    // reset
+    feeds.forEach(f=>f.innerHTML=''); tip.classList.remove('show'); ver.classList.remove('show'); all.forEach(a=>a.classList.remove('on','ok'));
+    langs[0].textContent='தமிழ்'; langs[1].textContent='తెలుగు'; pill.textContent='LISTENING';
+    await w.nap(500);
+    // 1. traveller speaks Tamil
+    await say(0,'mine','சென்னை எக்ஸ்பிரஸ் எந்த பிளாட்பாரத்தில் வரும்? என் ரயில் தவறிவிடுமோ என்று பயமாக இருக்கிறது.','🎙 spoken',true);
+    pill.textContent='TRANSLATING'; on('tr'); fly('go-r','#F4A261'); await w.nap(900);
+    await say(1,'theirs','చెన్నై ఎక్స్‌ప్రెస్ ఏ platform మీద వస్తుంది? నా రైలు మిస్ అవుతుందేమో అని భయంగా ఉంది.','தமிழ் → తెలుగు · 🔊',true); ok('tr');
+    on('tone'); await w.nap(800);
+    tip.innerHTML='<b>ANXIOUS</b>'; tip.append('వారికి ధైర్యం చెప్పి, రైలు ఎక్కడ ఆగుతుందో స్పష్టంగా వివరించండి.'); tip.classList.add('show'); ok('tone');
+    await w.nap(1800);
+    // 2. staff replies in Telugu
+    await say(1,'mine','భయపడకండి. చెన్నై ఎక్స్‌ప్రెస్ 15 నిమిషాల్లో ప్లాట్‌ఫామ్ 4కి వస్తుంది.','🎙 spoken',true);
+    on('tr'); fly('go-l','#2dd4bf'); await w.nap(900);
+    await say(0,'theirs','பயப்படாதீர்கள். சென்னை எக்ஸ்பிரஸ் 15 நிமிடங்களில் platform 4-க்கு வரும்.','తెలుగు → தமிழ் · 🔊',true); ok('tr');
+    pill.textContent='UNDERSTOOD'; await w.nap(2600);
+    // 3. a Hindi traveller asks the station directly
+    feeds.forEach(f=>f.innerHTML=''); tip.classList.remove('show'); all.forEach(a=>a.classList.remove('on','ok'));
+    langs[0].textContent='हिन्दी'; langs[1].textContent='English'; pill.textContent='LISTENING'; await w.nap(500);
+    await say(0,'mine','मेरा बैग खो गया है, पुलिस कहाँ है?','🎙 spoken',true);
+    on('tr'); fly('go-r','#F4A261'); await w.nap(800);
+    await say(1,'theirs','My bag is lost, where is the police?','understood as',false); ok('tr');
+    on('tools'); await w.nap(900);
+    await say(1,'theirs','RPF post · platform 1 · near main entrance · helpline 139','station facts',false); ok('tools');
+    on('tone'); tip.innerHTML='<b>ANXIOUS</b>'; tip.append('Reassure them, then point to the RPF post.'); tip.classList.add('show'); await w.nap(700); ok('tone');
+    fly('go-l','#3ddc84');
+    await say(0,'theirs','रेलवे पुलिस (RPF) प्लेटफॉर्म 1 पर मुख्य प्रवेश द्वार के पास है। हेल्पलाइन 139 पर भी कॉल कर सकते हैं।','Saathi · 🔊',true);
+    on('ver'); await w.nap(800); ok('ver'); ver.textContent='✓ 1 · 139 match station data'; ver.classList.add('show'); pill.textContent='VERIFIED';
+    await w.nap(3400);
+  });
 
   /* --- 1. QA Scope Intelligence: release -> tests generated -> executed -> repaired -> verified --- */
   widget('qs', async w=>{
